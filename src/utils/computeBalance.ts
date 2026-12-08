@@ -1,4 +1,4 @@
-import { getDistribution } from '../constants';
+import { getSetupRules } from './setupRules';
 import { ALL_ROLES } from './roleData';
 import type { Role } from '../types';
 
@@ -6,7 +6,6 @@ const OFFICIAL_ROLE_IDS = new Set((ALL_ROLES as { id: string }[]).map(r => r.id)
 
 export function computeBalance(selectedRoles: Role[], playerCount: number) {
   const basePlayerCount = Math.min(15, playerCount);
-  const base = getDistribution(basePlayerCount);
 
   const has = (id: string) => selectedRoles.some(r => r.id === id);
   const hasDrunk       = has('drunk');
@@ -36,17 +35,12 @@ export function computeBalance(selectedRoles: Role[], playerCount: number) {
   const hasLunatic     = has('lunatic');
   const hasMarionette  = has('marionette');
 
-  let expectedDemon  = base.demon;
-  let expectedMinion = base.minion;
+  const { expectedDemon, expectedMinion, hasFlexibleGoodCounts, validOutsiders } = getSetupRules(new Set(selectedRoles.map(role => role.id)), basePlayerCount);
   const modifications: string[] = [];
 
   if (hasLegion) {
-    expectedDemon  = Math.ceil(basePlayerCount / 2);
-    expectedMinion = 0;
     modifications.push(`Legion active (${expectedDemon}–${basePlayerCount - 1} Demons, 0 Minions, any Townsfolk/Outsiders)`);
   } else if (hasAtheist) {
-    expectedDemon  = 0;
-    expectedMinion = 0;
     modifications.push("Atheist (No Evil players)");
     modifications.push("Atheist (Any Townsfolk/Outsider count)");
     if (hasBaron)      modifications.push("Baron (+2 Outsiders)");
@@ -56,12 +50,11 @@ export function computeBalance(selectedRoles: Role[], playerCount: number) {
     if (hasHuntsman)   modifications.push("Huntsman (0 or +1 Outsider)");
     if (hasHermit)     modifications.push("Hermit (0 or -1 Outsider)");
   } else {
-    if (hasLilMonsta)    { expectedMinion += 1; expectedDemon -= 1; modifications.push("Lil' Monsta (+1 Minion, -1 Demon)"); }
+    if (hasLilMonsta)    { modifications.push("Lil' Monsta (+1 Minion, -1 Demon)"); }
     if (hasLordOfTyphon) {
-      expectedMinion += 1;
       modifications.push("Lord of Typhon (+1 Minion, any Townsfolk/Outsider count)");
     }
-    if (hasSummoner)     { expectedDemon  -= 1; modifications.push("Summoner (-1 Demon)"); }
+    if (hasSummoner)     { modifications.push("Summoner (-1 Demon)"); }
     if (hasLunatic)      modifications.push("Lunatic (0 or +1 Demon)");
     if (hasBaron)        modifications.push("Baron (+2 Outsiders)");
     if (hasFangGu)       modifications.push("Fang Gu (+1 Outsider)");
@@ -74,34 +67,12 @@ export function computeBalance(selectedRoles: Role[], playerCount: number) {
     if (hasMarionette)   modifications.push("Marionette (+1 Townsfolk)");
   }
 
-  if (hasKazali) { expectedMinion = 0; modifications.push("Kazali (0 Minions)", "Kazali (Any Outsider count)"); }
+  if (hasKazali) { modifications.push("Kazali (0 Minions)", "Kazali (Any Outsider count)"); }
   if (hasXaan)   modifications.push("Xaan (Any Outsider count)");
-
-  expectedDemon = Math.max(0, expectedDemon);
-  const hasFlexibleGoodCounts = hasLegion || hasAtheist || hasKazali || hasXaan || hasLordOfTyphon;
 
   // Drunk and Marionette each need an extra Townsfolk beyond the real target for a non-colliding fake identity (see standardAssignment.ts).
   const tfDelta = hasLegion ? 0 : (hasDrunk ? 1 : 0) + (hasMarionette ? 1 : 0);
 
-  const gfMods   = (hasGodfather  && !hasLegion) ? [-1, 1] : [0];
-  const balMods  = (hasBalloonist && !hasLegion) ? [0, 1]  : [0];
-  const huntMods = (hasHuntsman   && !hasLegion) ? [0, 1]  : [0];
-  const hermMods = (hasHermit     && !hasLegion) ? [-1, 0] : [0];
-  const fixedDelta = hasLegion ? 0 : ((hasBaron ? 2 : 0) + (hasFangGu ? 1 : 0) - (hasVigormortis ? 1 : 0));
-
-  const possibleOutsiders = new Set<number>();
-  if (hasLegion) {
-    for (let i = 0; i <= basePlayerCount; i++) possibleOutsiders.add(i);
-  } else if (hasFlexibleGoodCounts) {
-    const max = Math.max(0, basePlayerCount - expectedDemon - expectedMinion);
-    for (let i = 0; i <= max; i++) possibleOutsiders.add(i);
-  } else {
-    for (const gf of gfMods) for (const bal of balMods) for (const hunt of huntMods) for (const herm of hermMods) {
-      possibleOutsiders.add(Math.max(0, base.outsider + fixedDelta + gf + bal + hunt + herm));
-    }
-  }
-
-  const validOutsiders  = Array.from(possibleOutsiders).sort((a, b) => a - b);
   const validTownsfolk  = validOutsiders.map(out => Math.max(0, basePlayerCount - expectedDemon - expectedMinion - out) + tfDelta);
   const uniqueTownsfolk = Array.from(new Set(validTownsfolk)).sort((a, b) => a - b);
 

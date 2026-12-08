@@ -41,6 +41,30 @@ afterEach(() => {
 });
 
 describe('Game sync regressions', () => {
+  it('redirects a restored spectator without mounting the legacy tracker or replacing saved notes', () => {
+    window.location.hash = '#/join';
+    sessionStorage.setItem('joined-code', 'REVW');
+    sessionStorage.setItem('joined-name', 'Viewer');
+    sessionStorage.setItem('joined-spectator', 'true');
+    const saved = JSON.stringify({ phase: 'game', players: [{ id: 'alice', name: 'Alice', notes: 'Keep me' }] });
+    localStorage.setItem('player-tracker-botc-game', saved);
+    const page = render(<JoinPage theme="dark" toggleTheme={vi.fn()} />);
+    expect(window.location.hash).toBe('#/tracker');
+    expect(page.container.querySelector('#grimoire-circle-board')).toBeNull();
+    expect(transport.senders.has('REVW')).toBe(false);
+    expect(localStorage.getItem('player-tracker-botc-game')).toBe(saved);
+  });
+
+  it('keeps a pending spectator on the admission screen instead of redirecting', () => {
+    window.location.hash = '#/join';
+    sessionStorage.setItem('joined-code', 'REVW');
+    sessionStorage.setItem('joined-name', 'Viewer');
+    sessionStorage.setItem('joined-spectator-pending', 'true');
+    const page = render(<JoinPage theme="dark" toggleTheme={vi.fn()} />);
+    expect(window.location.hash).toBe('#/join');
+    expect(within(page.container).getByText('Spectator View')).toBeInTheDocument();
+  });
+
   it('keeps a Whalebucket player in the picker until all four preferences are selected', () => {
     window.location.hash = '#/join?code=PREF';
     sessionStorage.setItem('botc-player-id', 'alice');

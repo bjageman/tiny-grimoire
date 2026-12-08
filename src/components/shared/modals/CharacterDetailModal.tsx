@@ -6,7 +6,7 @@ import { useEscapeKey } from '../../../hooks/useEscapeKey';
 import CharacterToken from '../tokens/CharacterToken';
 import type { AnyRole } from '../../../types';
 import { readCustomNotePrompts, saveCustomNotePrompts } from '../../../utils/customNotePrompts';
-import { ABILITY_BY_ID } from '../../../utils/roleData';
+import { roleAbility } from '../../../utils/roleData';
 
 const NOTE_PROMPTS = ['You Are', 'This Character Selected You', 'You Have This Ability', 'This Character Is In Play', 'This Character Is NOT In Play', 'Do You Want To Use This Ability?'] as const;
 
@@ -31,9 +31,7 @@ export default function CharacterDetailModal({
   backdropId,
   modalId,
 }: CharacterDetailModalProps) {
-  const abilityText = role.ability
-    ?? ABILITY_BY_ID.get(role.id)
-    ?? "Ability description not found.";
+  const abilityText = roleAbility(role) ?? "Ability description not found.";
   const t = role.team;
   const hasLongBootleggerRules = role.id === 'bootlegger' && abilityText.length > 400;
 

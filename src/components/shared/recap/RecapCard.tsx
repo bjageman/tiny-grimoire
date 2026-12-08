@@ -27,10 +27,8 @@ const REMINDER_LABEL_MAX_LENGTH = 7;
 // in the recap export; scale tokens (and their names) up to fill the ring.
 const RECAP_TOKEN_SCALE = 1.28;
 
-const scalePx = (value: unknown, factor: number): string | undefined => {
-  if (typeof value !== 'string') return value as string | undefined;
+const scalePx = (value: string, factor: number): string => {
   const num = parseFloat(value);
-  if (Number.isNaN(num)) return value;
   const unit = value.replace(/[-0-9.]/g, '');
   return `${+(num * factor).toFixed(2)}${unit}`;
 };

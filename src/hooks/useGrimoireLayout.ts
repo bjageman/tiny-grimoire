@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { superellipseSeatAngles, superellipsePosition } from '../utils/superellipse';
-import type { CSSProperties } from 'react';
 
 /** Reproduces GrimoireBoard's superellipse seating math so other screens arrange players in the same circle. */
 /** Width the desktop token/name pixel sizes below were hand-tuned against (`max-w-[680px]`). */
@@ -58,11 +57,11 @@ export function useGrimoireLayout(playerCount: number, { fluidDesktop = false }:
         radiusX: 38,
         radiusY: 36,
         btnStyle: isDesktop
-          ? { width: px(140), height: px(140) } as CSSProperties
-          : { width: '30cqw', height: '30cqw' } as CSSProperties,
+          ? { width: px(140), height: px(140) }
+          : { width: '30cqw', height: '30cqw' },
         nameStyle: isDesktop
-          ? { fontSize: px(23.5), maxWidth: px(130), marginTop: px(2.8) } as CSSProperties
-          : { fontSize: '4.8cqw', maxWidth: '28cqw', marginTop: '0.5cqw' } as CSSProperties,
+          ? { fontSize: px(23.5), maxWidth: px(130), marginTop: px(2.8) }
+          : { fontSize: '4.8cqw', maxWidth: '28cqw', marginTop: '0.5cqw' },
       };
     } else if (count <= 10) {
       return {
@@ -70,11 +69,11 @@ export function useGrimoireLayout(playerCount: number, { fluidDesktop = false }:
         radiusX: 40,
         radiusY: 38,
         btnStyle: isDesktop
-          ? { width: px(130), height: px(130) } as CSSProperties
-          : { width: '26cqw', height: '26cqw' } as CSSProperties,
+          ? { width: px(130), height: px(130) }
+          : { width: '26cqw', height: '26cqw' },
         nameStyle: isDesktop
-          ? { fontSize: px(22.3), maxWidth: px(118), marginTop: px(2.5) } as CSSProperties
-          : { fontSize: '4.3cqw', maxWidth: '24cqw', marginTop: '0.4cqw' } as CSSProperties,
+          ? { fontSize: px(22.3), maxWidth: px(118), marginTop: px(2.5) }
+          : { fontSize: '4.3cqw', maxWidth: '24cqw', marginTop: '0.4cqw' },
       };
     } else {
       return {
@@ -82,11 +81,11 @@ export function useGrimoireLayout(playerCount: number, { fluidDesktop = false }:
         radiusX: 42,
         radiusY: 40,
         btnStyle: isDesktop
-          ? { width: px(112), height: px(112) } as CSSProperties
-          : { width: '21cqw', height: '21cqw' } as CSSProperties,
+          ? { width: px(112), height: px(112) }
+          : { width: '21cqw', height: '21cqw' },
         nameStyle: isDesktop
-          ? { fontSize: px(20.4), maxWidth: px(102), marginTop: px(2.0) } as CSSProperties
-          : { fontSize: '3.7cqw', maxWidth: '19cqw', marginTop: '0.3cqw' } as CSSProperties,
+          ? { fontSize: px(20.4), maxWidth: px(102), marginTop: px(2.0) }
+          : { fontSize: '3.7cqw', maxWidth: '19cqw', marginTop: '0.3cqw' },
       };
     }
   }, [playerCount, boardAspect, boardWidth, fluidDesktop]);
@@ -107,8 +106,8 @@ export function useGrimoireLayout(playerCount: number, { fluidDesktop = false }:
   );
 
   const getDynamicFontSize = (name: string) => {
-    const baseFontSizeVal = parseFloat(grimoireConfig.nameStyle.fontSize as string);
-    const baseFontSizeUnit = (grimoireConfig.nameStyle.fontSize as string).replace(/[0-9.]/g, '');
+    const baseFontSizeVal = parseFloat(grimoireConfig.nameStyle.fontSize);
+    const baseFontSizeUnit = (grimoireConfig.nameStyle.fontSize).replace(/[0-9.]/g, '');
     const nameLength = name.length;
     const longestWordLength = Math.max(...name.split(' ').map(w => w.length));
 

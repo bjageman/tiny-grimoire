@@ -234,13 +234,9 @@ async function runBot(browser, index, code, url) {
         break;
       }
 
-      // The card-back face (team badge + role name) is present in the DOM
-      // the moment the role is assigned, regardless of the cosmetic
-      // flip-card animation state, since it's rendered on both the front
-      // and back faces of the same 3D-transformed card.
-      const cardBack = page.locator('div.rotate-y-180.backface-hidden');
-      const team = (await cardBack.locator('span').first().textContent().catch(() => null))?.trim();
-      const roleName = (await cardBack.locator('h3').first().textContent().catch(() => null))?.trim();
+      const character = page.locator('#player-character');
+      const team = (await character.locator('span').first().textContent())?.trim();
+      const roleName = (await character.getByRole('heading').textContent())?.trim();
       if (roleName) {
         log(`received the "${roleName}" token${team ? ` (${team})` : ''}.`);
       } else {

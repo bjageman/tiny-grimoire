@@ -4,6 +4,7 @@ import { useEscapeKey } from '../../../hooks/useEscapeKey';
 import { createPortal } from 'react-dom';
 import QRCode from 'react-qr-code';
 import { cn } from '../../../utils/cn';
+import { copyText } from '../../../utils/clipboard';
 
 interface RoomCodeModalProps {
   gameCode: string;
@@ -30,38 +31,11 @@ export default function RoomCodeModal({ gameCode, joinUrl, onClose, isLightModeA
     }
   };
 
-  const fallbackCopy = (text: string, which: 'url' | 'code') => {
-    try {
-      const textArea = document.createElement('textarea');
-      textArea.value = text;
-      textArea.style.top = '0';
-      textArea.style.left = '0';
-      textArea.style.position = 'fixed';
-      document.body.appendChild(textArea);
-      textArea.focus();
-      textArea.select();
-      const successful = document.execCommand('copy');
-      document.body.removeChild(textArea);
-      if (successful) {
-        handleSuccess(which);
-      } else {
-        console.error('Fallback copy command was unsuccessful');
-      }
-    } catch (err) {
-      console.error('Fallback copy failed: ', err);
-    }
-  };
-
-  const copy = (text: string, which: 'url' | 'code') => {
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text)
-        .then(() => handleSuccess(which))
-        .catch(err => {
-          console.error('Failed to copy text: ', err);
-          fallbackCopy(text, which);
-        });
+  const copy = async (text: string, which: 'url' | 'code') => {
+    if (await copyText(text)) {
+      handleSuccess(which);
     } else {
-      fallbackCopy(text, which);
+      console.error('Failed to copy room details');
     }
   };
 

@@ -1,6 +1,6 @@
 import { cn } from '../../utils/cn';
 import RoleIcon from '../shared/ui/RoleIcon';
-import { ALL_ROLES } from '../../utils/roleData';
+import { roleAbility } from '../../utils/roleData';
 import type { AnyRole } from '../../types';
 
 interface RevealedScreenProps {
@@ -12,7 +12,7 @@ interface RevealedScreenProps {
 // The joined player's assigned character details, leading into the player tracker.
 export default function RevealedScreen({ isLight, assignedRole, onOpenTracker }: RevealedScreenProps) {
   return (
-    <div className="space-y-6 text-center">
+    <div id="player-character" className="space-y-6 text-center">
       <div
         onClick={onOpenTracker}
         className={cn(
@@ -62,7 +62,7 @@ export default function RevealedScreen({ isLight, assignedRole, onOpenTracker }:
         </h3>
 
         <p className="text-xs text-gray-400 mt-3 max-w-[90%] leading-relaxed">
-          {assignedRole.ability ?? (ALL_ROLES as Array<{ id: string; ability?: string }>).find((r) => r.id === assignedRole.id)?.ability}
+          {roleAbility(assignedRole)}
         </p>
       </div>
 

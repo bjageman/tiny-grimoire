@@ -2,6 +2,10 @@ import { useEffect, useRef, useState, useCallback } from 'react';
 
 // Endpoints/credentials from env; leave USERNAME/PASSWORD blank for the public ntfy.sh broker.
 const NTFY_SERVER_URL = import.meta.env.VITE_NTFY_SERVER_URL || 'ntfy.sh';
+const NTFY_DOMAIN = NTFY_SERVER_URL.replace(/^(https?:\/\/|wss?:\/\/)/, '');
+const IS_LOCAL_BROKER = NTFY_DOMAIN.startsWith('localhost') || NTFY_DOMAIN.startsWith('127.0.0.1');
+const WEBSOCKET_BASE = `${IS_LOCAL_BROKER ? 'ws' : 'wss'}://${NTFY_DOMAIN}`;
+const PUBLISH_BASE = `${IS_LOCAL_BROKER ? 'http' : 'https'}://${NTFY_DOMAIN}`;
 const NTFY_USERNAME = import.meta.env.VITE_NTFY_ADMIN_USERNAME || '';
 const NTFY_PASSWORD = import.meta.env.VITE_NTFY_ADMIN_PASSWORD || '';
 
@@ -38,13 +42,8 @@ export function useGameSocket(gameCode: string, onMessage: (data: unknown) => vo
     let reconnectTimeout: ReturnType<typeof setTimeout> | undefined;
 
     function connect() {
-      // Determine WebSocket protocol (ws: or wss:) based on secure/unsecure context
-      const protocol = NTFY_SERVER_URL.startsWith('localhost') || NTFY_SERVER_URL.startsWith('127.0.0.1') ? 'ws' : 'wss';
-      // Clean domain name string (strip protocol prefix if provided in env)
-      const domain = NTFY_SERVER_URL.replace(/^(https?:\/\/|wss?:\/\/)/, '');
-      
-      const wsUrl = `${protocol}://${domain}/${topic}/ws${buildAuthParam()}`;
-      console.log(`[ntfy] Connecting to: ${protocol}://${domain}/${topic}/ws`);
+      const wsUrl = `${WEBSOCKET_BASE}/${topic}/ws${buildAuthParam()}`;
+      console.log(`[ntfy] Connecting to: ${WEBSOCKET_BASE}/${topic}/ws`);
       const ws = new WebSocket(wsUrl);
       wsRef.current = ws;
 
@@ -97,12 +96,8 @@ export function useGameSocket(gameCode: string, onMessage: (data: unknown) => vo
   const sendMessage = useCallback(async (payload: unknown): Promise<boolean> => {
     if (!gameCode) return false;
     const topic = `botc-companion-${gameCode.toLowerCase()}`;
-    const cleanDomain = NTFY_SERVER_URL.replace(/^(https?:\/\/|wss?:\/\/)/, '');
-    const protocol = cleanDomain.startsWith('localhost') || cleanDomain.startsWith('127.0.0.1') ? 'http' : 'https';
-    // Use ?auth= query param instead of Authorization header to avoid CORS preflight.
-    const publishUrl = `${protocol}://${cleanDomain}/${topic}${buildAuthParam()}`;
-
-    console.log(`[ntfy] Publishing message to: ${protocol}://${cleanDomain}/${topic}`, payload);
+    const publishUrl = `${PUBLISH_BASE}/${topic}${buildAuthParam()}`;
+    console.log(`[ntfy] Publishing message to: ${PUBLISH_BASE}/${topic}`, payload);
 
     // POST to the ntfy broker with backoff+jitter retries (honoring 429 Retry-After); returns whether it truly delivered — false is NOT "delivered".
     for (let attempt = 1; attempt <= PUBLISH_MAX_ATTEMPTS; attempt++) {

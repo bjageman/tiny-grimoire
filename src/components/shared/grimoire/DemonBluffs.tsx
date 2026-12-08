@@ -7,7 +7,7 @@ import SearchInput from '../ui/SearchInput';
 import { useIsMobile } from '../../../hooks/useIsMobile';
 import { useEscapeKey } from '../../../hooks/useEscapeKey';
 import ToggleSwitch from '../ui/ToggleSwitch';
-import { ALL_ROLES, PLAYABLE_ROLES } from '../../../utils/roleData';
+import { roleAbility, PLAYABLE_ROLES } from '../../../utils/roleData';
 import type { Player, Role } from '../../../types';
 
 interface DemonBluffsProps {
@@ -18,9 +18,6 @@ interface DemonBluffsProps {
   grimoireRolesData: Role[];
   isLightModeActive: boolean;
 }
-
-const officialRoleAbility = (role: Pick<Role, 'id' | 'ability'>) =>
-  role.ability ?? (ALL_ROLES as (Role & { ability?: string })[]).find(r => r.id === role.id)?.ability;
 
 const TEAM_LABEL: Record<Role['team'], string> = {
   townsfolk: 'Townsfolk', outsider: 'Outsider', minion: 'Minion', demon: 'Demon', traveler: 'Traveler',
@@ -63,7 +60,7 @@ export default function DemonBluffs({ demonBluffs, onUpdateDemonBluffs, players,
   const filtered = useMemo(() => {
     if (!search.trim()) return candidates;
     const q = search.toLowerCase();
-    return candidates.filter(r => r.name.toLowerCase().includes(q) || officialRoleAbility(r)?.toLowerCase().includes(q));
+    return candidates.filter(r => r.name.toLowerCase().includes(q) || roleAbility(r)?.toLowerCase().includes(q));
   }, [candidates, search]);
 
   useEffect(() => {
@@ -225,8 +222,8 @@ export default function DemonBluffs({ demonBluffs, onUpdateDemonBluffs, players,
                       </div>
                       <div className="flex-1 min-w-0">
                         <p className={cn('text-2xl font-extrabold', overlayColor?.text)}>{role.name}</p>
-                        {officialRoleAbility(role) && (
-                          <p className="text-sm text-gray-300 mt-1 leading-snug">{officialRoleAbility(role)}</p>
+                        {roleAbility(role) && (
+                          <p className="text-sm text-gray-300 mt-1 leading-snug">{roleAbility(role)}</p>
                         )}
                       </div>
                     </>

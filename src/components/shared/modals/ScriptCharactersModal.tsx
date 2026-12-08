@@ -11,10 +11,8 @@ import { inPlayRoleIds } from '../../../utils/scriptUtils';
 import { scriptJinxes } from '../../../utils/jinxUtils';
 import ToggleSwitch from '../ui/ToggleSwitch';
 import CharacterDetailModal from './CharacterDetailModal';
-import { ABILITY_BY_ID, PLAYABLE_ROLES } from '../../../utils/roleData';
+import { roleAbility, PLAYABLE_ROLES } from '../../../utils/roleData';
 import type { AnyRole, LoricRole, Player, Role } from '../../../types';
-
-const abilityFor = (role: AnyRole) => role.ability ?? ABILITY_BY_ID.get(role.id) ?? '';
 
 const NO_LORIC_ROLES: LoricRole[] = [];
 
@@ -258,8 +256,8 @@ export default function ScriptCharactersModal({ isOpen, onClose, scriptName, rol
         {renderRoleIcon(role, role.name)}
         <span className={cn("min-w-0 flex-1 leading-snug", bigFont ? "text-[13px]" : "text-[11px]", !showDetail && "truncate")}>
           <span className={cn("font-bold", bigFont ? "text-sm" : "text-xs", isLightModeActive ? "text-gray-900" : "text-gray-100")}>{role.name}</span>
-          {showDetail && abilityFor(role) && (
-            <span className={cn("whitespace-pre-line", isLightModeActive ? "text-gray-600" : "text-gray-400")}> — {abilityFor(role)}</span>
+          {showDetail && roleAbility(role) && (
+            <span className={cn("whitespace-pre-line", isLightModeActive ? "text-gray-600" : "text-gray-400")}> — {roleAbility(role)}</span>
           )}
         </span>
       </button>

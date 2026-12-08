@@ -1,6 +1,7 @@
 import type { Player, Role } from '../types';
 import { getDistribution } from '../constants';
 import { ALL_ROLES } from './roleData';
+import { getSetupRules } from './setupRules';
 import { VILLAGE_IDIOT_MAX } from './standardAssignmentHelpers';
 import { hasActualDemonNeighbor, isActualDemon } from './marionetteEligibility';
 
@@ -9,14 +10,12 @@ const OFFICIAL_ROLE_IDS = new Set((ALL_ROLES as Role[]).map(r => r.id));
 export interface ValidationSummary {
   base: { townsfolk: number; outsider: number; minion: number; demon: number; traveler: number };
   counts: { townsfolk: number; outsider: number; minion: number; demon: number; traveler: number };
-  expected: { townsfolk: number; outsider: number; minion: number; demon: number; traveler: number };
-  hasGodfather: boolean;
+  expected: { minion: number; demon: number };
   modifications: string[];
   isDemonValid: boolean;
   isMinionValid: boolean;
   isOutsiderValid: boolean;
   isTownsfolkValid: boolean;
-  jinxWarnings: string[];
   warnings: string[];
   failures: string[];
   isValid: boolean;
@@ -103,18 +102,21 @@ export function getValidationSummary(
     : undefined;
   const marionetteOutsiderDelta = marionetteFakeTeam === 'outsider' ? -1 : 0;
   
-  let expectedDemon = base.demon;
-  let expectedMinion = base.minion;
+  const setupRoleIds = new Set(assignedRoles.map(role => role.id));
+  for (const id of ['balloonist', 'huntsman', 'hermit']) {
+    if (players.some(player => player.roleId === id)) setupRoleIds.add(id);
+  }
+  if (hasLilMonsta) setupRoleIds.add('lilmonsta');
+  const { expectedDemon, expectedMinion, hasFlexibleGoodCounts, validOutsiders } = getSetupRules(setupRoleIds, baseCount, {
+    extraOutsiders: marionetteOutsiderDelta + sentinelOutsiderDelta,
+    maxOutsiders: maxScriptOutsiders,
+  });
   
   const modifications: string[] = [];
   
   if (hasLegion) {
-    expectedDemon = Math.ceil(baseCount / 2);
-    expectedMinion = 0;
     modifications.push(`Legion active (${expectedDemon}–${baseCount - 1} Demons, 0 Minions, any Townsfolk/Outsiders)`);
   } else if (hasAtheist) {
-    expectedDemon = 0;
-    expectedMinion = 0;
     modifications.push("Atheist (No Evil players)");
     modifications.push("Atheist (Any Townsfolk/Outsider count)");
     if (hasBaron) modifications.push("Baron (+2 Outsiders)");
@@ -125,16 +127,12 @@ export function getValidationSummary(
     if (hasHermit) modifications.push("Hermit (0 or -1 Outsider)");
   } else {
     if (hasLilMonsta) {
-      expectedMinion += 1;
-      expectedDemon -= 1;
       modifications.push("Lil' Monsta (+1 Minion, -1 Demon)");
     }
     if (hasLordOfTyphon) {
-      expectedMinion += 1;
       modifications.push("Lord of Typhon (+1 Minion, any Townsfolk/Outsider count)");
     }
     if (hasSummoner) {
-      expectedDemon -= 1;
       modifications.push("Summoner (-1 Demon)");
     }
     if (hasBaron) {
@@ -171,7 +169,6 @@ export function getValidationSummary(
   }
 
   if (hasKazali) {
-    expectedMinion = 0;
     modifications.push("Kazali (0 Minions)");
     modifications.push("Kazali (Any Outsider count)");
   }
@@ -179,37 +176,6 @@ export function getValidationSummary(
     modifications.push("Xaan (Any Outsider count)");
   }
   
-  expectedDemon = Math.max(0, expectedDemon);
-  const hasFlexibleGoodCounts = hasLegion || hasAtheist || hasKazali || hasXaan || hasLordOfTyphon;
-
-  const gfMods = (hasGodfather && !hasLegion) ? [-1, 1] : [0];
-  const balMods = (hasBalloonist && !hasLegion) ? [0, 1] : [0];
-  const huntMods = (hasHuntsman && !hasLegion) ? [0, 1] : [0];
-  const hermMods = (hasHermit && !hasLegion) ? [-1, 0] : [0];
-  const fixedOutsiderDelta = hasLegion ? 0 : ((hasBaron ? 2 : 0) + (hasFangGu ? 1 : 0) - (hasVigormortis ? 1 : 0) + marionetteOutsiderDelta + sentinelOutsiderDelta);
-
-  const possibleOutsiderCounts = new Set<number>();
-  if (hasLegion) {
-    for (let i = 0; i <= baseCount; i++) possibleOutsiderCounts.add(i);
-  } else if (hasFlexibleGoodCounts) {
-    const maxOutsiders = Math.max(0, baseCount - expectedDemon - expectedMinion);
-    for (let i = 0; i <= maxOutsiders; i++) {
-      possibleOutsiderCounts.add(i);
-    }
-  } else {
-    for (const gf of gfMods) {
-      for (const bal of balMods) {
-        for (const hunt of huntMods) {
-          for (const herm of hermMods) {
-            const total = base.outsider + fixedOutsiderDelta + gf + bal + hunt + herm;
-            possibleOutsiderCounts.add(Math.min(maxScriptOutsiders, Math.max(0, total)));
-          }
-        }
-      }
-    }
-  }
-
-  const validOutsiders = Array.from(possibleOutsiderCounts).sort((a, b) => a - b);
   const validTownsfolk = validOutsiders.map(out => Math.max(0, baseCount - expectedDemon - expectedMinion - out));
   const uniqueTownsfolk = Array.from(new Set(validTownsfolk)).sort((a, b) => a - b);
 
@@ -229,10 +195,6 @@ export function getValidationSummary(
   const expectedTownsfolkLabel = hasFlexibleGoodCounts ? 'any' : uniqueTownsfolk.join(' or ');
   const expectedDemonLabel = hasLegion ? `${expectedDemon} - ${baseCount - 1}` : String(expectedDemon);
 
-  // For backward compatibility / display fallback
-  const expectedOutsider = Math.min(maxScriptOutsiders, Math.max(0, base.outsider + fixedOutsiderDelta));
-  const expectedTownsfolk = baseCount - expectedDemon - expectedMinion - expectedOutsider;
-  
   // Jinx checks
   const hasChoirboy = players.some(p => p.roleId === 'choirboy');
   const hasKing = players.some(p => p.roleId === 'king');
@@ -396,26 +358,20 @@ export function getValidationSummary(
   }
 
   
-  const jinxWarnings = [...warnings, ...failures];
-  const isValid = isDemonValid && isMinionValid && isOutsiderValid && isTownsfolkValid && jinxWarnings.length === 0;
+  const isValid = isDemonValid && isMinionValid && isOutsiderValid && isTownsfolkValid && warnings.length === 0 && failures.length === 0;
   
   return {
     base,
     counts,
     expected: {
-      townsfolk: expectedTownsfolk,
-      outsider: expectedOutsider,
       minion: expectedMinion,
-      demon: expectedDemon,
-      traveler: N - baseCount
+      demon: expectedDemon
     },
-    hasGodfather,
     modifications,
     isDemonValid,
     isMinionValid,
     isOutsiderValid,
     isTownsfolkValid,
-    jinxWarnings,
     warnings,
     failures,
     isValid,

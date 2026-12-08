@@ -1879,11 +1879,9 @@ describe('Storyteller Game Notes', () => {
     }));
 
     const storyteller = render(<Page theme="dark" toggleTheme={vi.fn()} />);
-    const desktopNotes = storyteller.container.querySelector('#game-notes-desktop textarea') as HTMLTextAreaElement;
-    const mobileNotes = storyteller.container.querySelector('#game-notes-mobile textarea') as HTMLTextAreaElement;
+    const desktopNotes = storyteller.container.querySelector('#game-notes textarea') as HTMLTextAreaElement;
 
     expect(desktopNotes).toHaveValue('Remember this');
-    expect(mobileNotes).toHaveValue('Remember this');
     fireEvent.change(desktopNotes, { target: { value: 'Updated note' } });
 
     await waitFor(() => {

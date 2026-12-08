@@ -83,7 +83,7 @@ export default function PlayerTrackerSetupPhase({
 
   return (
     <>
-    <div className="grid grid-cols-1 gap-6 md:grid-cols-[5fr_3fr] md:grid-rows-[auto_1fr] md:items-start animate-fadeIn">
+    <div className="grid grid-cols-1 gap-6 md:grid-cols-[5fr_3fr] md:grid-rows-[auto_1fr] md:items-start">
       {/* Section A: Script Upload */}
       <div className="md:col-start-2 md:row-start-1 space-y-6 w-full">
         <section className="bg-gray-900/50 p-4 rounded-lg border border-gray-800/80 space-y-4">

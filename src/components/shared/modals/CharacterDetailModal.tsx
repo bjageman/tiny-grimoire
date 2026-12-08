@@ -19,7 +19,6 @@ interface CharacterDetailModalProps {
   enableStorytellerNotes?: boolean;
   backdropId?: string;
   modalId?: string;
-  animate?: boolean;
 }
 
 export default function CharacterDetailModal({
@@ -30,7 +29,6 @@ export default function CharacterDetailModal({
   enableStorytellerNotes = false,
   backdropId,
   modalId,
-  animate = false,
 }: CharacterDetailModalProps) {
   const abilityText = role.ability
     ?? ABILITY_BY_ID.get(role.id)
@@ -105,7 +103,7 @@ export default function CharacterDetailModal({
   return (
     <div
       id={backdropId}
-      className={cn("fixed inset-0 bg-black/80 z-[60] flex items-center justify-center p-4 backdrop-blur-md", animate && "animate-fadeIn")}
+      className="fixed inset-0 bg-black/80 z-[60] flex items-center justify-center p-4 backdrop-blur-md"
       onClick={onClose}
     >
       {selectedNote && (
@@ -113,7 +111,7 @@ export default function CharacterDetailModal({
           ref={bannerRef}
           type="button"
           onClick={(e) => { e.stopPropagation(); setSelectedNote(null); }}
-          className="absolute top-3 inset-x-3 z-[70] px-6 py-3 rounded-2xl shadow-2xl bg-amber-700 text-white font-black leading-tight tracking-wide text-center animate-scaleIn"
+          className="absolute top-3 inset-x-3 z-[70] px-6 py-3 rounded-2xl shadow-2xl bg-amber-700 text-white font-black leading-tight tracking-wide text-center"
           aria-label="Dismiss note"
           title="Tap to dismiss"
         >
@@ -125,7 +123,6 @@ export default function CharacterDetailModal({
         className={cn(
           "w-full rounded-2xl p-6 text-center relative shadow-2xl",
           hasLongBootleggerRules ? "max-w-3xl max-h-[calc(100dvh-2rem)] flex flex-col" : "max-w-sm",
-          animate && "animate-scaleIn",
           isLightModeActive ? "bg-[#fdfaf2] border-2 border-amber-900/15 text-gray-800" : "bg-gray-900 border border-gray-800 text-gray-150"
         )}
         onClick={(e) => e.stopPropagation()}
@@ -275,12 +272,12 @@ export default function CharacterDetailModal({
       </div>
       {addingPrompt && (
         <div
-          className="absolute inset-0 z-[80] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn"
+          className="absolute inset-0 z-[80] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
           onClick={(e) => { e.stopPropagation(); setAddingPrompt(false); }}
         >
           <div
             className={cn(
-              "w-full max-w-xs rounded-xl shadow-2xl p-5 space-y-3 animate-scaleIn",
+              "w-full max-w-xs rounded-xl shadow-2xl p-5 space-y-3",
               isLightModeActive ? "bg-white border border-amber-900/15 text-gray-800" : "bg-gray-900 border border-gray-800 text-gray-100"
             )}
             onClick={(e) => e.stopPropagation()}

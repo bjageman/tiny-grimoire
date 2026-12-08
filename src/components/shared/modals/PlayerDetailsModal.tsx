@@ -449,7 +449,7 @@ export default function PlayerDetailsModal({
         {/* Character section */}
         <div className="py-3 border-t border-b border-dashed border-gray-300/20">
           {isSearchingRole ? (
-            <div className="space-y-3 animate-fadeIn">
+            <div className="space-y-3">
               {/* Search bar + cancel */}
               <div className="flex items-center gap-2">
                 <div className={cn(
@@ -740,7 +740,6 @@ export default function PlayerDetailsModal({
           }}
           backdropId="character-details-backdrop"
           modalId="character-details-modal"
-          animate
         />
       )}
      </>

@@ -95,7 +95,7 @@ export default function WhaleBucketSetupPhase({
   };
 
   return (
-    <div className="grid grid-cols-1 gap-6 md:grid-cols-[5fr_3fr] xl:grid-cols-[2fr_1fr] md:grid-rows-[auto_1fr] md:items-start animate-fadeIn">
+    <div className="grid grid-cols-1 gap-6 md:grid-cols-[5fr_3fr] xl:grid-cols-[2fr_1fr] md:grid-rows-[auto_1fr] md:items-start">
 
 
       {/* Section B: Players & Role Preferences */}

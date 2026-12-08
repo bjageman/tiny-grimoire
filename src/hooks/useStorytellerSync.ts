@@ -86,7 +86,7 @@ export function useStorytellerSync<T>({
   const localStateStr = JSON.stringify(localState);
 
   useEffect(() => {
-    if (sendSyncMessage && hasReceivedSync) {
+    if (hasReceivedSync) {
       if (localStateStr === lastAppliedSyncRef.current) {
         return;
       }

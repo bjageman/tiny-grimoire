@@ -121,6 +121,25 @@ export default function PlayerTracker({ theme, toggleTheme }: SetupProps) {
     return idx !== -1 ? idx : 0;
   }, [players, userRotation]);
 
+  const clearSyncSession = (resetRotation = true) => {
+    sessionStorage.removeItem('joined-code');
+    sessionStorage.removeItem('joined-name');
+    sessionStorage.removeItem('joined-spectator');
+    sessionStorage.removeItem('joined-spectator-pending');
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        delete parsed.code;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+      } catch (e) {
+        console.error(e);
+      }
+    }
+    setGameCode(null);
+    if (resetRotation) setUserRotation(null);
+  };
+
   const handleIncomingMessage = (data: unknown) => {
     const payload = data as {
       type: string;
@@ -190,40 +209,12 @@ export default function PlayerTracker({ theme, toggleTheme }: SetupProps) {
       setWinnerTeam(team === 'good' ? 'good' : 'evil');
     } else if (payload.type === 'storyteller_quit') {
       showAlert('The Storyteller has quit the session. Reverting to local tracker.');
-      sessionStorage.removeItem('joined-code');
-      sessionStorage.removeItem('joined-name');
-      sessionStorage.removeItem('joined-spectator');
-      sessionStorage.removeItem('joined-spectator-pending');
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        try {
-          const parsed = JSON.parse(saved);
-          delete parsed.code;
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
-        } catch (e) {
-          console.error(e);
-        }
-      }
-      setGameCode(null);
+      clearSyncSession(false);
     } else if (payload.type === 'booted' || payload.type === 'banned') {
       const myPlayerId = sessionStorage.getItem('botc-player-id');
       if (payload.playerId === myPlayerId) {
         showAlert('You have been removed from the game by the storyteller');
-        sessionStorage.removeItem('joined-code');
-        sessionStorage.removeItem('joined-name');
-        sessionStorage.removeItem('joined-spectator');
-        sessionStorage.removeItem('joined-spectator-pending');
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          try {
-            const parsed = JSON.parse(saved);
-            delete parsed.code;
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
-          } catch (e) {
-            console.error(e);
-          }
-        }
-        setGameCode(null);
+        clearSyncSession(false);
       }
     }
   };
@@ -319,25 +310,6 @@ export default function PlayerTracker({ theme, toggleTheme }: SetupProps) {
     setSelectedPlayerId(null);
     setIsSearchingRole(false);
     setModalRoleSearch('');
-  };
-
-  const clearSyncSession = () => {
-    sessionStorage.removeItem('joined-code');
-    sessionStorage.removeItem('joined-name');
-    sessionStorage.removeItem('joined-spectator');
-    sessionStorage.removeItem('joined-spectator-pending');
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      try {
-        const parsed = JSON.parse(saved);
-        delete parsed.code;
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
-      } catch (e) {
-        console.error(e);
-      }
-    }
-    setGameCode(null);
-    setUserRotation(null);
   };
 
   const disconnectSync = () => {

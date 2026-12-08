@@ -24,7 +24,9 @@ describe('validationSummary utility', () => {
     expect(summary).not.toBeNull();
     if (summary) {
       expect(summary.base).toEqual({ townsfolk: 5, outsider: 1, minion: 1, demon: 1, traveler: 0 });
-      expect(summary.expected).toEqual({ townsfolk: 5, outsider: 1, minion: 1, demon: 1, traveler: 0 });
+      expect(summary.expected).toEqual({ minion: 1, demon: 1 });
+      expect(summary.expectedTownsfolkLabel).toBe('5');
+      expect(summary.expectedOutsiderLabel).toBe('1');
       expect(summary.counts.townsfolk).toBe(5);
       expect(summary.counts.outsider).toBe(1);
       expect(summary.counts.minion).toBe(1);
@@ -163,7 +165,7 @@ describe('validationSummary utility', () => {
       expect(summary.modifications).toContain("Huntsman (0 or +1 Outsider)");
       expect(summary.expectedOutsiderLabel).toBe('1 or 2');
       expect(summary.isOutsiderValid).toBe(true);
-      expect(summary.jinxWarnings).toContain("Huntsman in play, but no Damsel assigned.");
+      expect(summary.failures).toContain("Huntsman in play, but no Damsel assigned.");
       expect(summary.isValid).toBe(false);
     }
   });
@@ -183,7 +185,7 @@ describe('validationSummary utility', () => {
     const summary = getValidationSummary(players);
     expect(summary).not.toBeNull();
     if (summary) {
-      expect(summary.jinxWarnings).not.toContain("Huntsman in play, but no Damsel assigned.");
+      expect(summary.failures).not.toContain("Huntsman in play, but no Damsel assigned.");
       expect(summary.isValid).toBe(true);
     }
   });
@@ -203,7 +205,7 @@ describe('validationSummary utility', () => {
     const summary = getValidationSummary(players);
     expect(summary).not.toBeNull();
     if (summary) {
-      expect(summary.jinxWarnings).toContain("Alchemist in play — ability may affect setup.");
+      expect(summary.warnings).toContain("Alchemist in play — ability may affect setup.");
     }
   });
 
@@ -223,9 +225,9 @@ describe('validationSummary utility', () => {
       const summary = getValidationSummary(players);
       expect(summary).not.toBeNull();
       if (summary) {
-        expect(summary.expected.townsfolk).toBe(3);
-        expect(summary.expected.outsider).toBe(1);
-        expect(summary.counts).toEqual(summary.expected);
+        expect(summary.expectedTownsfolkLabel).toBe('3');
+        expect(summary.expectedOutsiderLabel).toBe('1');
+        expect(summary.counts).toMatchObject(summary.expected);
         expect(summary.isValid).toBe(true);
         expect(summary.modifications.some(m => m.includes('Marionette'))).toBe(false);
       }
@@ -248,8 +250,8 @@ describe('validationSummary utility', () => {
       const summary = getValidationSummary(players);
       expect(summary).not.toBeNull();
       if (summary) {
-        expect(summary.expected.outsider).toBe(0);
-        expect(summary.expected.townsfolk).toBe(4);
+        expect(summary.expectedOutsiderLabel).toBe('0');
+        expect(summary.expectedTownsfolkLabel).toBe('4');
         expect(summary.counts.outsider).toBe(0);
         expect(summary.counts.townsfolk).toBe(4);
         expect(summary.isOutsiderValid).toBe(true);
@@ -274,7 +276,7 @@ describe('validationSummary utility', () => {
       const summary = getValidationSummary(players);
       expect(summary).not.toBeNull();
       if (summary) {
-        expect(summary.jinxWarnings).toContain('Gina is displayed as Drunk itself, revealing their true identity.');
+        expect(summary.failures).toContain('Gina is displayed as Drunk itself, revealing their true identity.');
       }
     });
 
@@ -283,7 +285,7 @@ describe('validationSummary utility', () => {
       const summary = getValidationSummary(players);
       expect(summary).not.toBeNull();
       if (summary) {
-        expect(summary.jinxWarnings).toContain('Gina is displayed as Marionette itself, revealing their true identity.');
+        expect(summary.failures).toContain('Gina is displayed as Marionette itself, revealing their true identity.');
       }
     });
 
@@ -292,7 +294,7 @@ describe('validationSummary utility', () => {
       const summary = getValidationSummary(players);
       expect(summary).not.toBeNull();
       if (summary) {
-        expect(summary.jinxWarnings).toContain('Gina is displayed as Lunatic itself, revealing their true identity.');
+        expect(summary.failures).toContain('Gina is displayed as Lunatic itself, revealing their true identity.');
       }
     });
 
@@ -301,7 +303,7 @@ describe('validationSummary utility', () => {
       const summary = getValidationSummary(players);
       expect(summary).not.toBeNull();
       if (summary) {
-        expect(summary.jinxWarnings.some(w => w.includes('revealing their true identity'))).toBe(false);
+        expect(summary.failures.some(w => w.includes('revealing their true identity'))).toBe(false);
       }
     });
   });
@@ -627,7 +629,9 @@ describe('validationSummary utility', () => {
       expect(summary).not.toBeNull();
       if (summary) {
         expect(summary.base).toEqual({ townsfolk: 9, outsider: 2, minion: 3, demon: 1, traveler: 0 });
-        expect(summary.expected).toEqual({ townsfolk: 9, outsider: 2, minion: 3, demon: 1, traveler: 2 });
+        expect(summary.expected).toEqual({ minion: 3, demon: 1 });
+        expect(summary.expectedTownsfolkLabel).toBe('9');
+        expect(summary.expectedOutsiderLabel).toBe('2');
         expect(summary.counts.townsfolk).toBe(9);
         expect(summary.counts.outsider).toBe(2);
         expect(summary.counts.minion).toBe(3);
@@ -650,7 +654,9 @@ describe('validationSummary utility', () => {
       expect(summary).not.toBeNull();
       if (summary) {
         expect(summary.base).toEqual({ townsfolk: 9, outsider: 2, minion: 3, demon: 1, traveler: 0 });
-        expect(summary.expected).toEqual({ townsfolk: 9, outsider: 2, minion: 3, demon: 1, traveler: 2 });
+        expect(summary.expected).toEqual({ minion: 3, demon: 1 });
+        expect(summary.expectedTownsfolkLabel).toBe('9');
+        expect(summary.expectedOutsiderLabel).toBe('2');
       }
     });
   });
@@ -673,7 +679,9 @@ describe('validationSummary utility', () => {
       const summary = getValidationSummary(players);
       expect(summary).not.toBeNull();
       if (summary) {
-        expect(summary.expected).toEqual({ townsfolk: 5, outsider: 1, minion: 1, demon: 1, traveler: 0 });
+        expect(summary.expected).toEqual({ minion: 1, demon: 1 });
+        expect(summary.expectedTownsfolkLabel).toBe('5');
+        expect(summary.expectedOutsiderLabel).toBe('1');
         expect(summary.modifications).toEqual([]);
         expect(summary.isValid).toBe(true);
       }
@@ -694,7 +702,9 @@ describe('validationSummary utility', () => {
       const summary = getValidationSummary(players);
       expect(summary).not.toBeNull();
       if (summary) {
-        expect(summary.expected).toEqual({ townsfolk: 3, outsider: 3, minion: 1, demon: 1, traveler: 0 });
+        expect(summary.expected).toEqual({ minion: 1, demon: 1 });
+        expect(summary.expectedTownsfolkLabel).toBe('3');
+        expect(summary.expectedOutsiderLabel).toBe('3');
         expect(summary.modifications).toContain('Baron (+2 Outsiders)');
         expect(summary.isValid).toBe(true);
       }
@@ -717,8 +727,6 @@ describe('validationSummary utility', () => {
       const summary = getValidationSummary(players);
       expect(summary).not.toBeNull();
       if (summary) {
-        expect(summary.expected.townsfolk).toBe(3);
-        expect(summary.expected.outsider).toBe(1);
         expect(summary.expected.minion).toBe(0);
         expect(summary.expected.demon).toBe(4);
         expect(summary.expectedDemonLabel).toBe('4 - 7');
@@ -835,8 +843,6 @@ describe('validationSummary utility', () => {
 
     const summary = getValidationSummary(players, roles);
 
-    expect(summary!.expected.outsider).toBe(4);
-    expect(summary!.expected.townsfolk).toBe(7);
     expect(summary!.expectedOutsiderLabel).toBe('4');
     expect(summary!.expectedTownsfolkLabel).toBe('7');
     expect(summary!.isOutsiderValid).toBe(true);

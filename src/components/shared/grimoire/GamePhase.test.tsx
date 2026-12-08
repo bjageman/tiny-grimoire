@@ -115,19 +115,15 @@ describe('GamePhase - Script Modal Integration', () => {
     );
 
     const nightOrder = document.getElementById('night-order-widget')!;
-    const desktopNotes = document.getElementById('game-notes-desktop')!;
-    const mobileNotes = document.getElementById('game-notes-mobile')!;
+    const notes = document.getElementById('game-notes')!;
     const gameLog = document.getElementById('game-log-card')!;
 
-    expect(desktopNotes.parentElement).toHaveClass('hidden', 'md:block');
-    expect(nightOrder.compareDocumentPosition(desktopNotes) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(mobileNotes.parentElement).toHaveClass('md:hidden');
-    expect(nightOrder.nextElementSibling).toBe(mobileNotes.parentElement);
-    expect(mobileNotes.compareDocumentPosition(gameLog) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(document.querySelectorAll('#game-notes')).toHaveLength(1);
+    expect(nightOrder.nextElementSibling).toBe(notes);
+    expect(notes.compareDocumentPosition(gameLog) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 
-    fireEvent.click(within(desktopNotes).getByRole('button', { name: 'Notes' }));
-    expect(desktopNotes.querySelector('textarea')).toBeNull();
-    expect(mobileNotes.querySelector('textarea')).toBeNull();
+    fireEvent.click(within(notes).getByRole('button', { name: 'Notes' }));
+    expect(notes.querySelector('textarea')).toBeNull();
     expect(localStorage.getItem('game-notes-expanded')).toBe('false');
   });
 

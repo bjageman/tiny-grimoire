@@ -6,10 +6,8 @@ import { cn } from './utils/cn';
 import { syncTrackerPlayers } from './utils/syncTrackerPlayers';
 import { hasCompleteWhaleBucketPreferences } from './utils/whaleBucketPreferences';
 import { sortByScriptOrder, withInPlayTravelers } from './utils/scriptUtils';
-import { RotateCcw } from 'lucide-react';
 import type { AnyRole, LoricRole, Role, Player } from './types';
 import ScriptCharactersModal from './components/shared/modals/ScriptCharactersModal';
-import GrimoireBoard from './components/shared/grimoire/GrimoireBoard';
 import PageLayout from './components/shared/ui/PageLayout';
 import DialogModal from './components/shared/modals/DialogModal';
 import { useDialog } from './hooks/useDialog';
@@ -49,12 +47,12 @@ export default function JoinPage({ theme, toggleTheme }: { theme: 'light' | 'dar
     return params.get('returnTo') === 'preferences';
   });
 
-  const [state, setState] = useState<'join' | 'checking' | 'in-session' | 'preferences' | 'waiting' | 'revealed' | 'tracker'>(() => {
+  const [state, setState] = useState<'join' | 'checking' | 'in-session' | 'preferences' | 'waiting' | 'revealed' | 'redirecting'>(() => {
     const savedCode = sessionStorage.getItem('joined-code');
     const savedName = sessionStorage.getItem('joined-name');
     if (savedCode && savedName) {
       if (sessionStorage.getItem('joined-spectator-pending') === 'true') return 'in-session';
-      if (sessionStorage.getItem('joined-spectator') === 'true') return 'tracker';
+      if (sessionStorage.getItem('joined-spectator') === 'true') return 'redirecting';
       return returnToPrefs ? 'preferences' : 'waiting';
     }
     return 'join';
@@ -106,18 +104,10 @@ export default function JoinPage({ theme, toggleTheme }: { theme: 'light' | 'dar
   const admissionPhaseRef = useRef<'setup' | 'draft' | 'game' | null>(null);
 
   useEffect(() => {
-    if (isSpectator && state === 'tracker') {
+    if (isSpectator && state === 'redirecting') {
       window.location.hash = '#/tracker';
     }
   }, [isSpectator, state]);
-
-  const [userRotation, setUserRotation] = useState<number | null>(null);
-
-  const rotationOffset = useMemo(() => {
-    if (userRotation !== null) return userRotation;
-    const idx = players.findIndex(p => p.id === playerId);
-    return idx !== -1 ? idx : 0;
-  }, [players, playerId, userRotation]);
 
   const sortedRoles = useMemo(() => {
     const baseRoles = customScriptRoles || (ALL_ROLES as Role[]);
@@ -348,7 +338,6 @@ export default function JoinPage({ theme, toggleTheme }: { theme: 'light' | 'dar
       sessionStorage.removeItem('joined-spectator-pending');
       setIsSpectator(false);
       setState('join');
-      setUserRotation(null);
     } else if (payload.type === 'booted' || payload.type === 'banned') {
       if (payload.playerId === playerId) {
         if (joinRetryIntervalRef.current) clearInterval(joinRetryIntervalRef.current);
@@ -364,17 +353,16 @@ export default function JoinPage({ theme, toggleTheme }: { theme: 'light' | 'dar
         setAssignedRole(null);
         window.location.hash = '#/join';
         setState('join');
-        setUserRotation(null);
       }
     }
   };
 
-  const { isConnected, sendMessage } = useGameSocket(code, handleMessage);
+  const { isConnected, sendMessage } = useGameSocket(state === 'redirecting' ? '' : code, handleMessage);
 
   // Keep this player synced in the storyteller list on connect/reconnect; 'preferences' included so a reset Whale Bucket player re-announces and gets current excludedRoleIds/script.
   useEffect(() => {
     if (isConnected && code && name) {
-      if (state === 'waiting' || state === 'revealed' || state === 'tracker' || state === 'preferences' || state === 'in-session') {
+      if (state === 'waiting' || state === 'revealed' || state === 'preferences' || state === 'in-session') {
         sendMessage({
           type: isSpectator ? 'spectator_join' : 'player_join',
           name: name,
@@ -458,8 +446,6 @@ export default function JoinPage({ theme, toggleTheme }: { theme: 'light' | 'dar
     setState('join');
     setAssignedRole(null);
     setTorEnabled(false);
-
-    setUserRotation(null);
     setIsSpectator(false);
   };
 
@@ -520,7 +506,7 @@ export default function JoinPage({ theme, toggleTheme }: { theme: 'light' | 'dar
 
   const isMobile = useIsMobile();
   const isLight = theme === 'light';
-  const showLoading = state === 'checking' || (state !== 'join' && !isConnected);
+  const showLoading = state === 'redirecting' || state === 'checking' || (state !== 'join' && !isConnected);
 
   return (
     <>
@@ -610,102 +596,6 @@ export default function JoinPage({ theme, toggleTheme }: { theme: 'light' | 'dar
           <RevealedScreen isLight={isLight} assignedRole={assignedRole} onOpenTracker={goToTracker} />
         )}
 
-        {/* 6. PLAYER SIMPLIFIED GAME TRACKER SCREEN */}
-        {state === 'tracker' && (
-          <div className="space-y-6 w-full">
-            {/* Header info */}
-            <div className={cn(
-              "border rounded-xl p-3 flex justify-between items-center text-xs shadow-sm font-semibold",
-              isLight ? "bg-white border-gray-250" : "bg-gray-900/60 border-gray-800"
-            )}>
-              <span className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-pulse"></span>
-                <span>Active Code: <span className="text-clocktower-blood font-bold">{code}</span></span>
-              </span>
-              <span className="uppercase tracking-wider font-bold">
-                {timeOfDay === 'night' ? '🌙 Night' : '☀️ Day'} {dayNumber}
-              </span>
-              {!isSpectator && (
-                <button
-                  onClick={() => setState('revealed')}
-                  className="text-clocktower-blood hover:underline text-xs flex items-center gap-1"
-                >
-                  <span>Show Token</span>
-                </button>
-              )}
-            </div>
-
-            {/* Circular Grimoire Board (without role tokens) */}
-            <div className={cn(
-              "border rounded-lg p-4 shadow-xl",
-              isLight ? "bg-white border-gray-200" : "bg-gray-900/40 border-gray-800"
-            )}>
-              <h4 className="text-[10px] uppercase font-bold tracking-wider text-gray-500 text-center mb-3">Grimoire Board Layout</h4>
-              <GrimoireBoard
-                players={players.map(p => ({
-                  ...p,
-                  roleId: undefined, // Hide the role from other players
-                  roleIds: undefined,
-                  isTheDrunk: false,
-                  isTheMarionette: false,
-                  isTheLunatic: false,
-                  isTheLilMonsta: false,
-                  isEvil: undefined // Hide alignment too
-                }))}
-                timeOfDay={timeOfDay}
-                dayNumber={dayNumber}
-                onSelectPlayer={() => {}}
-                rolesData={[]}
-                isLightModeActive={isLight}
-                rotationOffset={rotationOffset}
-                onRotationChange={setUserRotation}
-              />
-            </div>
-
-            {/* Players status list */}
-            <div className={cn(
-              "border rounded-lg p-4 space-y-2 shadow-xl",
-              isLight ? "bg-white border-gray-200" : "bg-gray-900/40 border-gray-800"
-            )}>
-              <h4 className="text-[10px] uppercase font-bold tracking-wider text-gray-500 mb-2">Players Status List</h4>
-              <div className="divide-y divide-gray-800/40 space-y-1.5">
-                {players.map((p, index) => {
-                  const isMe = p.id === playerId;
-                  return (
-                    <div key={p.id} className="flex justify-between items-center py-2 text-sm">
-                      <span className="flex items-center gap-2">
-                        <span className="text-gray-500 font-mono text-2xs">#{index + 1}</span>
-                        <span className={cn(
-                          "font-bold",
-                          p.isDead && "line-through text-gray-500",
-                          isMe && "text-clocktower-blood"
-                        )}>
-                          {p.name} {isMe && "(You)"}
-                        </span>
-                      </span>
-                      <span className={cn(
-                        "text-xs px-2 py-0.5 rounded font-bold uppercase",
-                        p.isDead
-                          ? "bg-gray-800/80 text-gray-400"
-                          : "bg-emerald-500/10 text-emerald-500 border border-emerald-500/20"
-                      )}>
-                        {p.isDead ? 'Dead' : 'Alive'}
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            <button
-              onClick={handleLeaveGame}
-              className="text-gray-500 hover:text-gray-300 text-xs underline font-semibold flex items-center gap-1.5 mx-auto justify-center"
-            >
-              <RotateCcw size={12} />
-              <span>Leave Game Room</span>
-            </button>
-          </div>
-        )}
       </div>
     </PageLayout>
     <DialogModal {...dialogProps} isLightModeActive={isLight} />

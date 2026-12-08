@@ -2,7 +2,29 @@
 
 Audited revision: `c67f38a76a8a7e55323fedab928d43a3f76f16c6` on `remove-player-decorative-pulses` (PR #500). Locations below refer to that revision. This audit includes the requested review of UI that does not reach the user.
 
-Only this report was written. No application, test, configuration, dependency, or generated files were edited. No tests were executed for this audit; test references describe inspected coverage, not fresh test results.
+The original audit was read-only. The implementation status below records subsequent authorized cleanup; the finding locations remain references to the audited revision.
+
+## Implementation status
+
+Items 1–5 shipped in PR #501. Items 6–16 are implemented on `refactor/remaining-cruft-audit`:
+
+| Item | Result |
+| --- | --- |
+| 6 | Removed the legacy inline tracker and its rotation state; restored spectators redirect to the standalone tracker without replacing saved notes or opening an extra join-page connection. Pending spectators retain their admission screen. |
+| 7 | Simulator reads the visible `#player-character` heading/team; obsolete flip-layer selectors and their swallowed failures are removed. |
+| 8 | Removed unused validation outputs. Callers/tests now use expected labels, numeric evil counts, and separate warnings/failures. |
+| 9 | Shared session cleanup preserves rotation on quit/kick and resets it on explicit disconnection, matching prior behavior. |
+| 10 | Layout producers retain their inferred string types; recap scaling accepts those strings without unknown/NaN fallback branches. |
+| 11 | One Notes panel remains in the same layout location across breakpoints, with editing, expansion, and autosizing preserved. |
+| 12 | Bag/player validators share evil-count and possible-outsider-count calculations in `setupRules.ts`; context-specific counts, diagnostics, and displayed modifications remain separate. |
+| 13 | Room details use the existing clipboard helper, preserving native/fallback copy and success/failure handling. |
+| 14 | Subscription/publication URLs share normalized broker configuration, including scheme-prefixed localhost addresses. |
+| 15 | Ability resolution uses one custom-first/official-second helper; intentionally empty strings remain empty. |
+| 16 | Custom pronouns and note prompts share a validated storage helper while retaining their original keys and domain functions. |
+
+Validation: lint and production build; 722 tests across 70 files; 21 browser tests, including restored spectators, visible character/simulator selectors, and Notes resizing in both hosting modes. A temporary before/after comparison of 2,000 bag/player setup pairs found no differences in retained validation outputs. Targeted tests were rerun after the final spectator-connection refinement.
+
+The rejected deletion candidates below remain intentionally retained: legacy Traveler spelling at storage/socket boundaries, unknown-team fallback, official-role ability fallback, and browser/data-boundary defenses.
 
 ## Scope and verification
 

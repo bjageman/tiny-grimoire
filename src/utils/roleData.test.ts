@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { ALL_ROLES, PLAYABLE_ROLES, ABILITY_BY_ID } from './roleData';
+import { ALL_ROLES, PLAYABLE_ROLES, ABILITY_BY_ID, roleAbility } from './roleData';
 
 describe('role data', () => {
   it('holds every character, with the playable set excluding Fabled and Lorics', () => {
@@ -40,5 +40,18 @@ describe('role data', () => {
     const imp = ALL_ROLES.find(r => r.id === 'imp');
     expect(imp?.otherNightReminder).toBeTruthy();
     expect(ALL_ROLES.find(r => r.id === 'washerwoman')?.firstNightReminder).toBeTruthy();
+  });
+});
+
+describe('role ability resolution', () => {
+  it('preserves custom and intentionally empty ability text before official data', () => {
+    expect(roleAbility({ id: 'imp', ability: 'Custom ability' })).toBe('Custom ability');
+    expect(roleAbility({ id: 'imp', ability: '' })).toBe('');
+    expect(roleAbility({ id: 'imp' })).toBe(ABILITY_BY_ID.get('imp'));
+  });
+
+  it('leaves missing roles and unknown custom abilities to the caller', () => {
+    expect(roleAbility(null)).toBeUndefined();
+    expect(roleAbility({ id: 'custom' })).toBeUndefined();
   });
 });

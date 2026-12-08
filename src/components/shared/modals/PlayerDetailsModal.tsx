@@ -11,7 +11,7 @@ import CloseButton from '../ui/CloseButton';
 import { TEAM_ORDER, type Role } from '../../../types';
 import { PLAYER_LABEL_MAX_LENGTH } from '../../../constants';
 import PronounSelect from '../ui/PronounSelect';
-import { ALL_ROLES, PLAYABLE_ROLES } from '../../../utils/roleData';
+import { roleAbility as getRoleAbility, PLAYABLE_ROLES } from '../../../utils/roleData';
 import DialogModal from './DialogModal';
 import ToggleSwitch from '../ui/ToggleSwitch';
 import CharacterDetailModal from './CharacterDetailModal';
@@ -193,8 +193,7 @@ export default function PlayerDetailsModal({
 
   const defaultEvil = roleObj ? (roleObj.team === 'minion' || roleObj.team === 'demon') : false;
   const isEvil = p.isEvil !== undefined ? p.isEvil : defaultEvil;
-  const officialRole = roleObj ? ALL_ROLES.find(r => r.id === roleObj.id) : undefined;
-  const roleAbility = roleObj?.ability ?? officialRole?.ability;
+  const roleAbility = getRoleAbility(roleObj);
 
   const resolveRole = (roleId: string) =>
     allRoles.find(r => r.id === roleId) ?? PLAYABLE_ROLES.find(r => r.id === roleId);

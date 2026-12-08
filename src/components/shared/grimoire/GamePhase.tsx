@@ -282,28 +282,14 @@ export default function GamePhase({
           />
         )}
         {onNotesChange && (
-          <div className="md:hidden">
-            <NotesCard
-              id="game-notes-mobile"
-              notes={notes ?? ''}
-              onNotesChange={onNotesChange}
-              isLightModeActive={isLightModeActive}
-              isExpanded={areNotesExpanded}
-              onToggleExpanded={toggleNotesExpanded}
-            />
-          </div>
-        )}
-        {onNotesChange && (
-          <div className="hidden md:block">
-            <NotesCard
-              id="game-notes-desktop"
-              notes={notes ?? ''}
-              onNotesChange={onNotesChange}
-              isLightModeActive={isLightModeActive}
-              isExpanded={areNotesExpanded}
-              onToggleExpanded={toggleNotesExpanded}
-            />
-          </div>
+          <NotesCard
+            id="game-notes"
+            notes={notes ?? ''}
+            onNotesChange={onNotesChange}
+            isLightModeActive={isLightModeActive}
+            isExpanded={areNotesExpanded}
+            onToggleExpanded={toggleNotesExpanded}
+          />
         )}
       </div>
 

@@ -48,6 +48,26 @@ describe('useGameSocket', () => {
     globalThis.WebSocket = originalWebSocket;
     globalThis.fetch = originalFetch;
     vi.useRealTimers();
+    vi.unstubAllEnvs();
+  });
+
+  it.each([
+    ['localhost:8080', 'ws://localhost:8080', 'http://localhost:8080'],
+    ['http://localhost:8080', 'ws://localhost:8080', 'http://localhost:8080'],
+    ['ws://127.0.0.1:8080', 'ws://127.0.0.1:8080', 'http://127.0.0.1:8080'],
+    ['ntfy.example.com', 'wss://ntfy.example.com', 'https://ntfy.example.com'],
+    ['https://ntfy.example.com', 'wss://ntfy.example.com', 'https://ntfy.example.com'],
+    ['wss://ntfy.example.com', 'wss://ntfy.example.com', 'https://ntfy.example.com'],
+  ])('uses matching subscribe and publish endpoints for %s', async (server, websocket, publish) => {
+    vi.stubEnv('VITE_NTFY_SERVER_URL', server);
+    vi.stubEnv('VITE_NTFY_ADMIN_USERNAME', '');
+    vi.stubEnv('VITE_NTFY_ADMIN_PASSWORD', '');
+    vi.resetModules();
+    const { useGameSocket: configuredSocket } = await import('./useGameSocket');
+    const { result } = renderHook(() => configuredSocket('ROOM', vi.fn()));
+    expect(mockWsInstances[0].url).toBe(`${websocket}/botc-companion-room/ws`);
+    await act(async () => { await result.current.sendMessage({ type: 'ping' }); });
+    expect(globalThis.fetch).toHaveBeenCalledWith(`${publish}/botc-companion-room`, expect.objectContaining({ method: 'POST' }));
   });
 
   it('should establish websocket connection with correct url', () => {

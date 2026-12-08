@@ -2,9 +2,11 @@ import { useState, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useScrollLock } from '../../../hooks/useScrollLock';
 import { useEscapeKey } from '../../../hooks/useEscapeKey';
-import { Search, X, Settings, Link2 } from 'lucide-react';
+import { X, Settings, Link2 } from 'lucide-react';
 import { cn } from '../../../utils/cn';
-import { roleIconFallback } from '../../../utils/roleIcon';
+import RoleIcon from '../ui/RoleIcon';
+import SearchInput from '../ui/SearchInput';
+import CloseButton from '../ui/CloseButton';
 import { inPlayRoleIds } from '../../../utils/scriptUtils';
 import { scriptJinxes } from '../../../utils/jinxUtils';
 import ToggleSwitch from '../ui/ToggleSwitch';
@@ -234,8 +236,7 @@ export default function ScriptCharactersModal({ isOpen, onClose, scriptName, rol
 
   const renderRoleIcon = (role: AnyRole, alt: string) => (
     <span className="w-6 h-6 bg-white rounded-full overflow-hidden flex items-center justify-center shrink-0 shadow-sm border border-gray-100">
-      <img key={role.id} src={`/icons/${role.id}.svg`} alt={alt} className={cn("w-[92%] h-[92%] object-contain", role.team === 'fabled' ? "brightness-[0.45] saturate-[0.85]" : role.team === 'loric' && "brightness-[0.65] saturate-[0.85]")}
-        onError={roleIconFallback(role, role.team === 'minion' || role.team === 'demon')} />
+      <RoleIcon key={role.id} role={role} alt={alt} className={cn("w-[92%] h-[92%]", role.team === 'fabled' ? "brightness-[0.45] saturate-[0.85]" : role.team === 'loric' && "brightness-[0.65] saturate-[0.85]")} />
     </span>
   );
 
@@ -288,33 +289,30 @@ export default function ScriptCharactersModal({ isOpen, onClose, scriptName, rol
               </h3>
               {scriptAuthor && <p className={cn("text-xs font-medium mt-0.5", isLightModeActive ? "text-black" : "text-white")}>by {scriptAuthor}</p>}
             </div>
-            <button
-              type="button"
+            <CloseButton
               onClick={handleClose}
-              className={cn("p-1.5 rounded-full transition-colors", isLightModeActive ? "text-gray-500 hover:bg-gray-250/50 hover:text-gray-800" : "text-gray-400 hover:bg-gray-800 hover:text-white")}
+              isLightModeActive={isLightModeActive}
               aria-label="Close modal"
-            >
-              <X size={18} />
-            </button>
+            />
           </div>
 
           <div className="flex flex-row gap-3 mb-4 items-center justify-between">
-            <div className="flex-1 flex items-center rounded-lg px-3 py-2 text-sm border bg-white border-gray-300 focus-within:border-clocktower-blood">
-              <Search size={16} className="text-gray-500 mr-2 flex-shrink-0" />
-              <input
-                id="script-search-input"
-                type="text"
-                placeholder="Search by name or type"
-                className="bg-transparent flex-1 outline-none text-xs text-gray-900 placeholder-gray-400 w-full"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-              />
+            <SearchInput
+              id="script-search-input"
+              label="Search by name or type"
+              placeholder="Search by name or type"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              iconSize={16}
+              containerClassName="flex-1 rounded-lg"
+              className="w-full"
+            >
               {searchTerm && (
-                <button type="button" onClick={() => setSearchTerm('')} className="text-gray-500 hover:text-gray-700">
+                <button type="button" aria-label="Clear search" onClick={() => setSearchTerm('')} className="text-gray-500 hover:text-gray-700">
                   <X size={14} />
                 </button>
               )}
-            </div>
+            </SearchInput>
             <div className="relative shrink-0" ref={settingsRef}>
               <button
                 type="button"

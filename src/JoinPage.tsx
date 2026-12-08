@@ -4,6 +4,7 @@ import { useIsMobile } from './hooks/useIsMobile';
 import { ALL_ROLES } from './utils/roleData';
 import { cn } from './utils/cn';
 import { syncTrackerPlayers } from './utils/syncTrackerPlayers';
+import { hasCompleteWhaleBucketPreferences } from './utils/whaleBucketPreferences';
 import { sortByScriptOrder, withInPlayTravelers } from './utils/scriptUtils';
 import { RotateCcw } from 'lucide-react';
 import type { AnyRole, LoricRole, Role, Player } from './types';
@@ -102,6 +103,7 @@ export default function JoinPage({ theme, toggleTheme }: { theme: 'light' | 'dar
   const [isSpectator, setIsSpectator] = useState(() => sessionStorage.getItem('joined-spectator') === 'true' || sessionStorage.getItem('joined-spectator-pending') === 'true');
   const [wasMadeSpectator, setWasMadeSpectator] = useState(false);
   const [showSpectatorReset, setShowSpectatorReset] = useState(false);
+  const admissionPhaseRef = useRef<'setup' | 'draft' | 'game' | null>(null);
 
   useEffect(() => {
     if (isSpectator && state === 'tracker') {
@@ -113,11 +115,9 @@ export default function JoinPage({ theme, toggleTheme }: { theme: 'light' | 'dar
 
   const rotationOffset = useMemo(() => {
     if (userRotation !== null) return userRotation;
-    const myName = name;
-    if (!myName) return 0;
-    const idx = players.findIndex(p => p.name.trim().toLowerCase() === myName.trim().toLowerCase());
+    const idx = players.findIndex(p => p.id === playerId);
     return idx !== -1 ? idx : 0;
-  }, [players, name, userRotation]);
+  }, [players, playerId, userRotation]);
 
   const sortedRoles = useMemo(() => {
     const baseRoles = customScriptRoles || (ALL_ROLES as Role[]);
@@ -151,10 +151,12 @@ export default function JoinPage({ theme, toggleTheme }: { theme: 'light' | 'dar
     scriptLoricRoles?: LoricRole[];
     torEnabled?: boolean;
     spectator?: boolean;
+    phase?: 'setup' | 'draft' | 'game';
   }
 
   // Send this player back to the lobby after a reset-but-keep-connected: a direct command, not inferred from UI; Whale Bucket → preferences picker, Standard → waiting room.
   const returnToLobby = (resetGameType: 'standard' | 'whale-bucket' = 'standard') => {
+    admissionPhaseRef.current = 'setup';
     setAssignedRole(null);
     setTorEnabled(false);
 
@@ -186,9 +188,7 @@ export default function JoinPage({ theme, toggleTheme }: { theme: 'light' | 'dar
     }
     if (payload.type === 'setup_update') {
       if (payload.torEnabled !== undefined) setTorEnabled(payload.torEnabled);
-      const me = payload.players?.find(
-        (pl) => pl.id === playerId || (!isSpectator && pl.name.trim().toLowerCase() === name.trim().toLowerCase())
-      );
+      const me = payload.players?.find(pl => pl.id === playerId);
       if (me) {
         if (joinRetryIntervalRef.current) clearInterval(joinRetryIntervalRef.current);
         if (connectionTimeoutRef.current) clearTimeout(connectionTimeoutRef.current);
@@ -227,7 +227,7 @@ export default function JoinPage({ theme, toggleTheme }: { theme: 'light' | 'dar
         setPlayers(payload.players || []);
       }
     } else if (payload.type === 'room_full') {
-      if (payload.playerId === playerId || payload.playerName?.trim().toLowerCase() === name.trim().toLowerCase()) {
+      if (payload.playerId === playerId) {
         if (joinRetryIntervalRef.current) clearInterval(joinRetryIntervalRef.current);
         if (connectionTimeoutRef.current) clearTimeout(connectionTimeoutRef.current);
         sessionStorage.removeItem('joined-code');
@@ -248,6 +248,9 @@ export default function JoinPage({ theme, toggleTheme }: { theme: 'light' | 'dar
       }
     } else if (payload.type === 'code_valid') {
       if (payload.playerId !== playerId) return;
+      if (!payload.spectator && admissionPhaseRef.current === null && payload.phase) {
+        admissionPhaseRef.current = payload.phase;
+      }
       if (payload.torEnabled !== undefined) setTorEnabled(payload.torEnabled);
       if (joinRetryIntervalRef.current) clearInterval(joinRetryIntervalRef.current);
       if (connectionTimeoutRef.current) clearTimeout(connectionTimeoutRef.current);
@@ -271,9 +274,15 @@ export default function JoinPage({ theme, toggleTheme }: { theme: 'light' | 'dar
           if (payload.timeOfDay) setTimeOfDay(payload.timeOfDay);
           if (payload.dayNumber !== undefined) setDayNumber(payload.dayNumber);
           setState('in-session');
-        } else {
+        } else if (admissionPhaseRef.current !== 'game') {
           setState(payload.gameType === 'whale-bucket' ? 'preferences' : 'waiting');
         }
+      }
+      if (!payload.spectator && admissionPhaseRef.current === 'game') {
+        sessionStorage.setItem('joined-code', code);
+        sessionStorage.setItem('joined-name', name);
+        setAssignedRole(null);
+        setState('in-session');
       }
 
       if (payload.excludedRoleIds) {
@@ -307,13 +316,13 @@ export default function JoinPage({ theme, toggleTheme }: { theme: 'light' | 'dar
         setTimeOfDay(payload.timeOfDay || 'night');
         setDayNumber(payload.dayNumber || 1);
 
-        const me = payload.players.find(pl => pl.id === playerId || (!isSpectator && pl.name.trim().toLowerCase() === name.trim().toLowerCase()));
+        const me = payload.players.find(pl => pl.id === playerId);
         if (isSpectator && me) {
           sessionStorage.removeItem('joined-spectator');
           sessionStorage.removeItem('joined-spectator-pending');
           setIsSpectator(false);
         }
-        if (me) {
+        if (me && admissionPhaseRef.current !== null && admissionPhaseRef.current !== 'game') {
           if (me.roleId) {
             const effectiveRoles = (payload.customScriptRoles !== undefined ? payload.customScriptRoles : customScriptRoles) || (ALL_ROLES as Role[]);
             // Fall back to the full official role list: travelers under a custom script aren't in effectiveRoles, so without this the token never reveals.
@@ -383,6 +392,7 @@ export default function JoinPage({ theme, toggleTheme }: { theme: 'light' | 'dar
       return;
     }
     localStorage.setItem('botc-joined-name', name);
+    admissionPhaseRef.current = null;
     setWasMadeSpectator(false);
     setErrorMsg(null);
     setState('checking');
@@ -418,6 +428,7 @@ export default function JoinPage({ theme, toggleTheme }: { theme: 'light' | 'dar
   };
 
   const handlePrefsSubmit = () => {
+    if (!hasCompleteWhaleBucketPreferences(prefs)) return;
     sendMessage({
       type: 'player_join',
       name: name,
@@ -479,7 +490,7 @@ export default function JoinPage({ theme, toggleTheme }: { theme: 'light' | 'dar
   };
 
   function goToTracker() {
-    const clearedPlayers = syncTrackerPlayers(players);
+    const clearedPlayers = syncTrackerPlayers(players, [], customScriptRoles);
     localStorage.setItem('player-tracker-botc-game', JSON.stringify({
       players: clearedPlayers,
       phase: 'game',
@@ -549,15 +560,15 @@ export default function JoinPage({ theme, toggleTheme }: { theme: 'light' | 'dar
             'space-y-4 rounded-lg border p-8 text-center shadow-xl',
             isLight ? 'border-gray-200 bg-white' : 'border-gray-800 bg-gray-900/60'
           )}>
-            <h3 className="font-display text-base font-bold uppercase tracking-wider">Spectator View</h3>
+            <h3 className="font-display text-base font-bold uppercase tracking-wider">{isSpectator ? 'Spectator View' : 'Game in Progress'}</h3>
             <p role="status" className="text-sm text-gray-500">
               {wasMadeSpectator
                 ? 'The storyteller made you a spectator. You can keep following the game in Game Notes.'
-                : 'View the synced game notes without taking a seat in the grimoire.'}
+                : isSpectator ? 'View the synced game notes without taking a seat in the grimoire.' : 'The game has already started. You can follow the game in Game Notes.'}
             </p>
             <button
               type="button"
-              onClick={openSpectatorNotes}
+              onClick={isSpectator ? openSpectatorNotes : goToTracker}
               className="w-full rounded-md bg-clocktower-blood px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-red-800"
             >
               View Game Notes
@@ -659,7 +670,7 @@ export default function JoinPage({ theme, toggleTheme }: { theme: 'light' | 'dar
               <h4 className="text-[10px] uppercase font-bold tracking-wider text-gray-500 mb-2">Players Status List</h4>
               <div className="divide-y divide-gray-800/40 space-y-1.5">
                 {players.map((p, index) => {
-                  const isMe = p.name.trim().toLowerCase() === name.trim().toLowerCase() || p.id === playerId;
+                  const isMe = p.id === playerId;
                   return (
                     <div key={p.id} className="flex justify-between items-center py-2 text-sm">
                       <span className="flex items-center gap-2">

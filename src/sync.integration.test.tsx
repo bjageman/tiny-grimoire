@@ -394,7 +394,7 @@ describe('Game sync regressions', () => {
     const join = render(<JoinPage theme="dark" toggleTheme={vi.fn()} />);
     act(() => transport.callbacks.get('REVW')!({ type: 'game_update', players: [{ id: 'viewer', name: 'Vera', roleId: 'beggar', isDead: false }] }));
     expect(join.container.querySelector('#waiting-screen')).toBeNull();
-    expect(within(join.container).getByText('Your Character Token')).toBeInTheDocument();
+    expect(within(join.container).getByRole('heading', { name: 'Beggar' })).toBeInTheDocument();
     expect(within(join.container).getByRole('img', { name: 'Beggar' })).toBeInTheDocument();
   });
 

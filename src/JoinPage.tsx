@@ -75,7 +75,6 @@ export default function JoinPage({ theme, toggleTheme }: { theme: 'light' | 'dar
   const [gameType, setGameType] = useState<'standard' | 'whale-bucket'>(() => returnToPrefs ? 'whale-bucket' : 'standard');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [assignedRole, setAssignedRole] = useState<AnyRole | null>(null);
-  const [revealed, setRevealed] = useState(false);
 
   // Dynamic game state synced from Storyteller for the player tracker
   const [players, setPlayers] = useState<Player[]>([]);
@@ -158,7 +157,7 @@ export default function JoinPage({ theme, toggleTheme }: { theme: 'light' | 'dar
   const returnToLobby = (resetGameType: 'standard' | 'whale-bucket' = 'standard') => {
     setAssignedRole(null);
     setTorEnabled(false);
-    setRevealed(false);
+
     sessionStorage.setItem('joined-code', code);
     sessionStorage.setItem('joined-name', name);
     if (resetGameType === 'whale-bucket') {
@@ -268,7 +267,6 @@ export default function JoinPage({ theme, toggleTheme }: { theme: 'light' | 'dar
           sessionStorage.setItem('joined-spectator-pending', 'true');
           setIsSpectator(true);
           setAssignedRole(null);
-          setRevealed(false);
           if (payload.players) setPlayers(payload.players);
           if (payload.timeOfDay) setTimeOfDay(payload.timeOfDay);
           if (payload.dayNumber !== undefined) setDayNumber(payload.dayNumber);
@@ -328,7 +326,6 @@ export default function JoinPage({ theme, toggleTheme }: { theme: 'light' | 'dar
               setAssignedRole(displayedRole);
               if (isSpectator || stateRef.current === 'waiting' || stateRef.current === 'preferences') {
                 setState('revealed');
-                setRevealed(torMode);
               }
             }
           }
@@ -356,7 +353,6 @@ export default function JoinPage({ theme, toggleTheme }: { theme: 'light' | 'dar
         sessionStorage.removeItem('joined-spectator-pending');
         setIsSpectator(false);
         setAssignedRole(null);
-        setRevealed(false);
         window.location.hash = '#/join';
         setState('join');
         setUserRotation(null);
@@ -451,7 +447,7 @@ export default function JoinPage({ theme, toggleTheme }: { theme: 'light' | 'dar
     setState('join');
     setAssignedRole(null);
     setTorEnabled(false);
-    setRevealed(false);
+
     setUserRotation(null);
     setIsSpectator(false);
   };
@@ -600,7 +596,7 @@ export default function JoinPage({ theme, toggleTheme }: { theme: 'light' | 'dar
 
         {/* 5. REVEALED TOKEN SCREEN */}
         {state === 'revealed' && assignedRole && (
-          <RevealedScreen isLight={isLight} assignedRole={assignedRole} revealed={revealed} onOpenTracker={goToTracker} />
+          <RevealedScreen isLight={isLight} assignedRole={assignedRole} onOpenTracker={goToTracker} />
         )}
 
         {/* 6. PLAYER SIMPLIFIED GAME TRACKER SCREEN */}

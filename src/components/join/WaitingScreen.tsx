@@ -41,7 +41,7 @@ export default function WaitingScreen({ isLight, code, name, pronouns, onSelectP
         <QrCode size={36} />
       </button>
       <div className="flex flex-col items-center space-y-2">
-        <CheckCircle2 size={42} className="text-emerald-500 animate-pulse" />
+        <CheckCircle2 size={42} className="text-emerald-500" />
         <h3 className="font-display text-base font-bold tracking-wider uppercase">Joined Room {code}</h3>
         <p className="text-sm font-semibold text-gray-500">Registered as <span className="text-clocktower-blood">{name}</span></p>
       </div>

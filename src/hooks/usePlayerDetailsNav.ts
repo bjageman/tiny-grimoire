@@ -46,7 +46,7 @@ export function usePlayerDetailsNav(
       if (sortByScriptOrder) {
         const indexA = roles.findIndex(r => r.id === a.id);
         const indexB = roles.findIndex(r => r.id === b.id);
-        if (indexA !== -1 && indexB !== -1) return indexA - indexB;
+        return indexA - indexB;
       }
       return a.name.localeCompare(b.name);
     });

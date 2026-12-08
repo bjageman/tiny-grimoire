@@ -612,7 +612,7 @@ export default function JoinPage({ theme, toggleTheme }: { theme: 'light' | 'dar
 
         {/* 6. PLAYER SIMPLIFIED GAME TRACKER SCREEN */}
         {state === 'tracker' && (
-          <div className="space-y-6 w-full animate-fadeIn">
+          <div className="space-y-6 w-full">
             {/* Header info */}
             <div className={cn(
               "border rounded-xl p-3 flex justify-between items-center text-xs shadow-sm font-semibold",

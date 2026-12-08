@@ -46,7 +46,7 @@ export function usePlayerDragAndDrop<T>(items: T[], setItems: (items: T[]) => vo
     e.preventDefault();
     const sourceIndexStr = e.dataTransfer ? e.dataTransfer.getData("text/plain") : null;
     const sourceIndex = sourceIndexStr ? parseInt(sourceIndexStr, 10) : draggedIndex;
-    if (sourceIndex !== null && sourceIndex !== undefined && !isNaN(sourceIndex)) {
+    if (sourceIndex !== null && !isNaN(sourceIndex)) {
       if (sourceIndex !== targetIndex) {
         const side = hoverSide || 'before';
         const updated = [...items];

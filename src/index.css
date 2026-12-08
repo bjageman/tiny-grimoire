@@ -134,8 +134,7 @@ textarea:not(#grimoire-circle-board *)::placeholder {
 
 :root.theme-light .text-gray-555:not(#grimoire-circle-board *):not(#winner-overlay):not(#winner-overlay *):not(#demon-bluffs-overlay):not(#demon-bluffs-overlay *),
 :root.theme-light .text-gray-505:not(#grimoire-circle-board *):not(#winner-overlay):not(#winner-overlay *):not(#demon-bluffs-overlay):not(#demon-bluffs-overlay *),
-:root.theme-light .text-gray-500:not(#grimoire-circle-board *):not(#winner-overlay):not(#winner-overlay *):not(#demon-bluffs-overlay):not(#demon-bluffs-overlay *),
-:root.theme-light .text-gray-405:not(#grimoire-circle-board *):not(#winner-overlay):not(#winner-overlay *):not(#demon-bluffs-overlay):not(#demon-bluffs-overlay *) {
+:root.theme-light .text-gray-500:not(#grimoire-circle-board *):not(#winner-overlay):not(#winner-overlay *):not(#demon-bluffs-overlay):not(#demon-bluffs-overlay *) {
   color: #635746 !important;
 }
 
@@ -150,14 +149,6 @@ textarea:not(#grimoire-circle-board *)::placeholder {
   font-weight: 700;
 }
 
-/* Script banner styling in light mode */
-:root.theme-light .bg-gray-955.border-gray-800.text-gray-405:not(#grimoire-circle-board *),
-:root.theme-light .bg-gray-950.border-gray-800.text-gray-405:not(#grimoire-circle-board *) {
-  background-color: rgba(255, 255, 255, 0.6) !important;
-  border-color: rgba(139, 0, 0, 0.25) !important;
-  color: #8b0000 !important;
-}
-
 /* Role selection modal elements — explicit light-mode overrides */
 :root.theme-light #role-search-wrapper {
   background-color: white !important;
@@ -169,15 +160,12 @@ textarea:not(#grimoire-circle-board *)::placeholder {
 }
 
 /* Cards hover behaviors */
-:root.theme-light .hover\:bg-gray-900\/80:hover:not(#grimoire-circle-board *),
 :root.theme-light .hover\:bg-gray-900\/80:not(#grimoire-circle-board *):hover {
   background-color: rgba(255, 255, 255, 0.7) !important;
 }
-:root.theme-light .hover\:border-clocktower-townsfolk\/40:hover:not(#grimoire-circle-board *),
 :root.theme-light .hover\:border-clocktower-townsfolk\/40:not(#grimoire-circle-board *):hover {
   border-color: rgba(37, 99, 235, 0.5) !important;
 }
-:root.theme-light .hover\:border-clocktower-blood\/60:hover:not(#grimoire-circle-board *),
 :root.theme-light .hover\:border-clocktower-blood\/60:not(#grimoire-circle-board *):hover {
   border-color: rgba(139, 0, 0, 0.5) !important;
 }
@@ -214,7 +202,6 @@ textarea:not(#grimoire-circle-board *)::placeholder {
 :root.theme-light .bg-gray-955\/30:not(#grimoire-circle-board *):hover,
 :root.theme-light .bg-gray-955\/40:not(#grimoire-circle-board *):hover,
 :root.theme-light .bg-gray-950\/40:not(#grimoire-circle-board *),
-:root.theme-light .bg-gray-955\/40:not(#grimoire-circle-board *),
 :root.theme-light .bg-gray-950\/30:not(#grimoire-circle-board *),
 :root.theme-light .bg-gray-950\/30:not(#grimoire-circle-board *):hover {
   background-color: rgba(255, 255, 255, 0.3) !important;
@@ -230,7 +217,6 @@ textarea:not(#grimoire-circle-board *)::placeholder {
 }
 
 /* Modal role selection item lists */
-:root.theme-light .bg-gray-955\/40:hover:not(#grimoire-circle-board *),
 :root.theme-light .bg-gray-955\/40:not(#grimoire-circle-board *):hover {
   background-color: rgba(139, 0, 0, 0.05) !important;
 }

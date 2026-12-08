@@ -119,7 +119,7 @@ export default function HeaderMenu({
         <div
           id="header-menu-dropdown"
           className={cn(
-            "absolute right-0 top-full mt-2 w-52 rounded-lg shadow-xl border p-1.5 z-50 animate-fadeIn space-y-0.5",
+            "absolute right-0 top-full mt-2 w-52 rounded-lg shadow-xl border p-1.5 z-50 space-y-0.5",
             isLightModeActive
               ? "bg-white border-clocktower-blood/20 text-gray-800"
               : "bg-gray-900 border-gray-800 text-gray-100"

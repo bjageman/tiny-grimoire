@@ -272,8 +272,10 @@ describe('Storyteller Reset Integration', () => {
     sessionStorage.setItem('botc-player-id', 'p1');
     const joinPage = render(<JoinPage theme="dark" toggleTheme={vi.fn()} />);
 
-    // Let the join round-trip complete: Alice announces herself, the
-    // storyteller registers her + broadcasts the game, Alice reveals.
+    // Alice joined before the game began, so she remains eligible for the character reveal.
+    act(() => activeSubscriptions.filter(sub => sub.gameCode === gameCode).at(-1)!.onMessage({
+      type: 'code_valid', gameType: 'standard', phase: 'setup', playerId: 'p1',
+    }));
     await act(async () => {
       await new Promise(resolve => setTimeout(resolve, 200));
     });
@@ -487,6 +489,7 @@ describe('Storyteller Reset Integration', () => {
     // setup_update — e.g. the storyteller tapped back to setup to tweak
     // something — must stay on their character. Only game_reset moves them.
     const gameCode = 'SHLF';
+    sessionStorage.setItem('botc-player-id', 'p1');
     sessionStorage.setItem('joined-code', gameCode);
     sessionStorage.setItem('joined-name', 'Alice');
     window.location.hash = '#/join';
@@ -503,6 +506,7 @@ describe('Storyteller Reset Integration', () => {
     });
 
     // Reveal Alice via a game_update carrying her role.
+    deliver({ type: 'code_valid', gameType: 'standard', phase: 'setup', playerId: 'p1' });
     deliver({
       type: 'game_update',
       players: [{ id: 'p1', name: 'Alice', isDead: false, roleId: 'washerwoman' }],
@@ -538,6 +542,7 @@ describe('Storyteller Reset Integration', () => {
     // A player assigned a traveler must still reveal, by falling back to the
     // full official role list rather than staying stuck in the waiting room.
     const gameCode = 'TRVL';
+    sessionStorage.setItem('botc-player-id', 'p1');
     sessionStorage.setItem('joined-code', gameCode);
     sessionStorage.setItem('joined-name', 'Alice');
     window.location.hash = '#/join';
@@ -553,8 +558,8 @@ describe('Storyteller Reset Integration', () => {
         .forEach(s => s.onMessage(payload));
     });
 
-    // Storyteller adds Alice mid-game as a Gunslinger (traveler) under a custom
-    // script whose role list contains no travelers.
+    // Alice connected during setup and receives a Traveler assignment under a script without Travelers.
+    deliver({ type: 'code_valid', gameType: 'standard', phase: 'setup', playerId: 'p1' });
     deliver({
       type: 'game_update',
       players: [{ id: 'p1', name: 'Alice', isDead: false, roleId: 'gunslinger' }],
@@ -631,6 +636,7 @@ describe('Storyteller Reset Integration', () => {
 
   it('Whale Bucket: game_reset sends a revealed player to the (empty) preferences picker', async () => {
     const gameCode = 'WBRS';
+    sessionStorage.setItem('botc-player-id', 'p1');
     sessionStorage.setItem('joined-code', gameCode);
     sessionStorage.setItem('joined-name', 'Zoe');
     window.location.hash = '#/join';
@@ -647,6 +653,7 @@ describe('Storyteller Reset Integration', () => {
     });
 
     // Reveal Zoe, then the storyteller does a keep-connected reset.
+    deliver({ type: 'code_valid', gameType: 'whale-bucket', phase: 'setup', playerId: 'p1' });
     deliver({
       type: 'game_update',
       players: [{ id: 'p1', name: 'Zoe', isDead: false, roleId: 'washerwoman' }],

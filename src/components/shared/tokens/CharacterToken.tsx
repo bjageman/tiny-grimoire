@@ -1,6 +1,7 @@
+import type { ReactNode } from 'react';
 import { cn } from '../../../utils/cn';
+import RoleIcon from '../ui/RoleIcon';
 import { Skull } from 'lucide-react';
-import { roleIconFallback } from '../../../utils/roleIcon';
 import { deadSeatStyle } from '../../../utils/playerSeat';
 import type { AnyRole } from '../../../types';
 
@@ -10,6 +11,7 @@ interface CharacterTokenProps {
   size?: number;
   idPrefix: string;
   className?: string;
+  emptyContent?: ReactNode;
   /** Icon size as a percentage of the token, default 85 */
   iconSizePct?: number;
   /** Dims/grayscales the token to reflect a dead player */
@@ -35,7 +37,7 @@ const TEAM_COLOR: Record<AnyRole['team'], string> = {
 
 const teamFill = (team: AnyRole['team']) => TEAM_COLOR[team] ?? '#6b7280';
 
-export default function CharacterToken({ role, isEvil, size, idPrefix, className, iconSizePct = 85, isDead = false, isLightModeActive = false, blankRing = false, neutralRing = false, solidIcon = false }: CharacterTokenProps) {
+export default function CharacterToken({ role, isEvil, size, idPrefix, className, emptyContent, iconSizePct = 85, isDead = false, isLightModeActive = false, blankRing = false, neutralRing = false, solidIcon = false }: CharacterTokenProps) {
   const sizeStyle = size !== undefined ? { width: size, height: size } : undefined;
 
   if (!role && !blankRing) {
@@ -48,7 +50,7 @@ export default function CharacterToken({ role, isEvil, size, idPrefix, className
         )}
         style={sizeStyle}
       >
-        ?
+        {emptyContent ?? '?'}
       </div>
     );
   }
@@ -86,12 +88,11 @@ export default function CharacterToken({ role, isEvil, size, idPrefix, className
         <div className="absolute inset-0 flex items-center justify-center z-10 rounded-full overflow-hidden pointer-events-none select-none">
           <div style={{ width: `${iconSizePct}%`, height: `${iconSizePct}%` }} className="flex items-center justify-center">
             {role ? (
-              <img
+              <RoleIcon
                 key={role.id}
-                src={`/icons/${role.id}.svg`}
-                alt={role.name}
-                className={cn('w-full h-full object-contain', !solidIcon && (isDead ? dead.iconOpacity : role.team === 'fabled' ? 'opacity-50' : 'opacity-35'), isDead && 'grayscale', role.team === 'fabled' ? 'brightness-[0.45] saturate-[0.85]' : role.team === 'loric' && 'brightness-[0.65] saturate-[0.85]')}
-                onError={roleIconFallback(role, evil)}
+                role={role}
+                className={cn('w-full h-full', !solidIcon && (isDead ? dead.iconOpacity : role.team === 'fabled' ? 'opacity-50' : 'opacity-35'), isDead && 'grayscale', role.team === 'fabled' ? 'brightness-[0.45] saturate-[0.85]' : role.team === 'loric' && 'brightness-[0.65] saturate-[0.85]')}
+                isEvil={evil}
               />
             ) : (
               <Skull

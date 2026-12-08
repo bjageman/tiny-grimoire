@@ -103,7 +103,7 @@ export default function SelectCharactersModal({ isOpen, onClose, roles, playerCo
         {/* Header */}
         <div className="flex justify-between items-center gap-4 px-5 pt-5 pb-4 shrink-0">
           <h3 className={cn("font-display font-bold text-xl tracking-wider", isLightModeActive ? "text-clocktower-blood" : "text-white")}>
-            Setup Bag
+            Setup bag
           </h3>
           <CloseButton
             onClick={onClose}

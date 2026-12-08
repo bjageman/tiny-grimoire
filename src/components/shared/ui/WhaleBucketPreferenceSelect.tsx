@@ -29,7 +29,7 @@ export function PreferenceSelectButton({ team, selectedRole, onClick }: Preferen
       onClick={onClick}
       className="w-full flex items-center justify-between bg-gray-955/40 px-4 py-3 sm:px-3 sm:py-2 rounded border border-gray-855 hover:bg-gray-900/40 hover:border-gray-800 transition-all"
     >
-      <span className={cn('text-[10px] sm:text-[9px] font-bold tracking-wider uppercase px-1.5 py-0.5 rounded border border-current/30', TEAM_COLORS[team])}>
+      <span className={cn('text-xs font-semibold px-1.5 py-0.5 rounded border border-current/30', TEAM_COLORS[team])}>
         {TEAM_LABELS[team]}
       </span>
       <span className="flex items-center gap-1.5 min-w-0 ml-2">
@@ -43,7 +43,7 @@ export function PreferenceSelectButton({ team, selectedRole, onClick }: Preferen
         ) : (
           <span className="text-sm sm:text-xs text-gray-500 italic">No preference</span>
         )}
-        <span className="text-xs sm:text-[10px] text-gray-550 underline ml-1 shrink-0">Change</span>
+        <span className="text-sm text-gray-550 underline ml-1 shrink-0">Change</span>
       </span>
     </button>
   );
@@ -111,7 +111,7 @@ export default function WhaleBucketPreferencePicker({ team, currentRoleId, roles
                     isLightModeActive ? 'bg-amber-100 text-amber-900 border-amber-300' : 'bg-amber-500/10 text-amber-300 border-amber-500/30'
                   )}>✓ ACTIVE</span>
                 ) : (
-                  <span className="text-[9px] text-gray-650 font-mono shrink-0">+ ADD</span>
+                  <span className="text-xs text-gray-650 shrink-0">+ Add</span>
                 )}
               >
               </CharacterOptionRow>
@@ -120,7 +120,7 @@ export default function WhaleBucketPreferencePicker({ team, currentRoleId, roles
           {filteredRoles.length === 0 && <div className="p-4 text-xs text-gray-500 italic text-center">No characters found.</div>}
         </div>
         <div className="flex justify-between items-center pt-1 border-t border-gray-800">
-          <button type="button" onClick={() => { onClear(); onBack(); }} className="text-xs text-gray-500 hover:text-red-400 hover:underline">Clear Selection</button>
+          <button type="button" onClick={() => { onClear(); onBack(); }} className="text-sm text-gray-500 hover:text-red-400 hover:underline">Clear selection</button>
           <button
             type="button"
             disabled={availableRoles.length === 0}
@@ -128,8 +128,8 @@ export default function WhaleBucketPreferencePicker({ team, currentRoleId, roles
               if (availableRoles.length > 0) onRandom(availableRoles[Math.floor(Math.random() * availableRoles.length)].id);
               onBack();
             }}
-            className="text-xs text-clocktower-townsfolk hover:underline font-semibold disabled:opacity-40 disabled:cursor-not-allowed"
-          >Select Random</button>
+            className="text-sm text-clocktower-townsfolk hover:underline font-semibold disabled:opacity-40 disabled:cursor-not-allowed"
+          >Select random</button>
         </div>
       </div>
     </div>

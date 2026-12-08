@@ -143,9 +143,9 @@ export default function WhaleBucketDraftPhase({
             id="open-grimoire-button"
             disabled={players.some(p => !p.roleId) || (!!validationSummary?.failures?.length && !overrideFailures)}
             onClick={handleOpenGrimoire}
-            className="order-5 w-full bg-clocktower-blood hover:bg-red-800 text-white py-3 rounded-lg font-display font-bold tracking-widest uppercase transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-lg shadow-black/40"
+            className="order-5 w-full bg-clocktower-blood hover:bg-red-800 text-white py-3 rounded-lg text-sm font-semibold transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-lg shadow-black/40"
           >
-            Open Grimoire
+            Open grimoire
           </button>
           {validationSummary && validationSummary.failures && validationSummary.failures.length > 0 && (
             <label className={cn(

@@ -838,7 +838,7 @@ export default function WhaleBucket({ theme, toggleTheme }: SetupProps) {
           onResetTime={resetTime}
           remotePlayerIds={remotePlayerIds}
           spectatorPlayers={spectators}
-          travelerCardTitle="Add Traveler (Late Arrival)"
+          travelerCardTitle="Add traveler (late arrival)"
           demonBluffs={demonBluffs}
           onUpdateDemonBluffs={(bluffs) => {
             setDemonBluffs(bluffs);

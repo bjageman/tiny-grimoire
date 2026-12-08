@@ -87,7 +87,7 @@ export default function DemonBluffs({ demonBluffs, onUpdateDemonBluffs, players,
     <>
       <div className="rounded-lg border p-3.5 space-y-2.5 bg-gray-900 border-gray-700">
         <div className="flex items-center justify-between">
-          <h4 className="text-xs uppercase font-bold tracking-wider text-gray-400">Demon Bluffs</h4>
+          <h4 className="text-sm font-semibold text-gray-400">Demon bluffs</h4>
           {demonBluffs.some(b => b) && (
             <button
               type="button"
@@ -187,7 +187,7 @@ export default function DemonBluffs({ demonBluffs, onUpdateDemonBluffs, players,
             onChange={setShowAll}
             isLightModeActive={isLightModeActive}
           />
-          <span className="font-semibold">Lunatic Mode</span>
+          <span className="font-semibold">Lunatic mode</span>
         </label>
       </div>
 
@@ -197,7 +197,7 @@ export default function DemonBluffs({ demonBluffs, onUpdateDemonBluffs, players,
           className="fixed inset-0 z-50 bg-gray-950 flex flex-col items-center justify-center gap-8 p-8 cursor-pointer"
           onClick={() => setOverlayOpen(false)}
         >
-          <p className="text-gray-400 text-xs uppercase tracking-widest font-bold select-none">Demon Bluffs — tap to close</p>
+          <p className="text-gray-400 text-sm font-semibold select-none">Demon bluffs — tap to close</p>
           <div className="flex flex-col gap-5 w-full max-w-sm">
             {[0, 1, 2].map(slot => {
               const roleId = demonBluffs[slot] || '';

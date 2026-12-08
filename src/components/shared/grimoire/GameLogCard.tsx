@@ -35,7 +35,7 @@ export default function GameLogCard({ isLightModeActive, isMobile, gameLog, isSa
       <div className="flex items-center justify-between">
         <h4>
           <DisclosureHeader
-            label="Game Log"
+            label="Game log"
             isExpanded={isExpanded}
             onToggle={toggleExpanded}
             controlsId="game-log-entries"

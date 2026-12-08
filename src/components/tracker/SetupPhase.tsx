@@ -112,7 +112,7 @@ export default function PlayerTrackerSetupPhase({
       {/* Section B: Players list */}
       <div className="md:col-start-1 md:row-start-1 md:row-span-2 space-y-6 w-full">
         <section>
-          <div className="flex justify-between items-center mb-4 gap-2">
+          <div className="flex flex-wrap justify-between items-center gap-3 mb-4 gap-2">
             <div className="flex flex-col sm:flex-row sm:items-baseline gap-1.5">
               <h2 className="font-display text-base font-bold tracking-wider uppercase text-gray-300">Setup ({players.length} players)</h2>
               {isSynced && (
@@ -124,7 +124,7 @@ export default function PlayerTrackerSetupPhase({
             <button
               id="setup-reset-button"
               onClick={resetGame}
-              className="text-[10px] bg-clocktower-blood/10 text-red-400 border border-clocktower-blood/30 px-2 py-1 rounded hover:bg-clocktower-blood/25 transition-all shrink-0"
+              className="text-sm bg-clocktower-blood/10 text-red-400 border border-clocktower-blood/30 px-2 py-1 rounded hover:bg-clocktower-blood/25 transition-all shrink-0"
               title="Reset game"
             >
               Reset
@@ -187,9 +187,9 @@ export default function PlayerTrackerSetupPhase({
               grimoireElement?.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }, 100);
           }}
-          className="w-full bg-clocktower-blood hover:bg-red-800 text-white py-3 rounded-lg font-display font-bold tracking-widest uppercase transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-lg shadow-black/40 flex items-center justify-center gap-2"
+          className="w-full bg-clocktower-blood hover:bg-red-800 text-white py-3 rounded-lg text-sm font-semibold transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-lg shadow-black/40 flex items-center justify-center gap-2"
         >
-          Start Game
+          Start game
         </button>
       </div>
     </div>

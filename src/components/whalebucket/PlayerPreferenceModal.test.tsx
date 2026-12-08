@@ -127,10 +127,10 @@ describe('WhaleBucketPlayerPreferenceModal', () => {
     expect(screen.getByDisplayValue('Player One')).toBeInTheDocument();
   });
 
-  it('clears the preference for that team when Clear Selection is clicked', () => {
+  it('clears the preference for that team when Clear selection is clicked', () => {
     render(<WhaleBucketPlayerPreferenceModal {...defaultProps} />);
     fireEvent.click(screen.getByText('Townsfolk'));
-    fireEvent.click(screen.getByText('Clear Selection'));
+    fireEvent.click(screen.getByText('Clear selection'));
 
     expect(defaultProps.setPlayers).toHaveBeenCalled();
     const updateFn = defaultProps.setPlayers.mock.calls[0][0];
@@ -138,10 +138,10 @@ describe('WhaleBucketPlayerPreferenceModal', () => {
     expect(updatedPlayers[0].preferences.townsfolk).toEqual([]);
   });
 
-  it('selects a random role when Select Random is clicked', () => {
+  it('selects a random role when Select random is clicked', () => {
     render(<WhaleBucketPlayerPreferenceModal {...defaultProps} />);
     fireEvent.click(screen.getByText('Townsfolk'));
-    fireEvent.click(screen.getByText('Select Random'));
+    fireEvent.click(screen.getByText('Select random'));
 
     expect(defaultProps.setPlayers).toHaveBeenCalled();
     // Returns to the overview after picking

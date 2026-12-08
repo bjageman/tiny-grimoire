@@ -48,9 +48,9 @@ export default function GrimoireLedger({ isLightModeActive, isSynced, players, r
         className="w-full flex justify-between items-center mb-1 text-left"
       >
         <h4 className={cn(
-          'text-xs uppercase font-bold tracking-wider',
+          'text-sm font-semibold',
           isLightModeActive ? 'text-gray-655' : 'text-gray-500'
-        )}>Grimoire Ledger Reference</h4>
+        )}>Grimoire ledger reference</h4>
         <ChevronDown
           size={14}
           className={cn(

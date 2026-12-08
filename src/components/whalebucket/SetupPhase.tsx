@@ -109,15 +109,15 @@ export default function WhaleBucketSetupPhase({
                 <>
                   <button
                     onClick={autoFillAllPreferences}
-                    className="text-sm sm:text-[10px] bg-clocktower-townsfolk/10 text-clocktower-townsfolk border border-clocktower-townsfolk/20 px-3 sm:px-2 py-1.5 sm:py-1 rounded hover:bg-clocktower-townsfolk/25 transition-all"
+                    className="text-sm bg-clocktower-townsfolk/10 text-clocktower-townsfolk border border-clocktower-townsfolk/20 px-3 sm:px-2 py-1.5 sm:py-1 rounded hover:bg-clocktower-townsfolk/25 transition-all"
                   >
-                    Auto-Fill All
+                    Auto-fill all
                   </button>
                   <button
                     onClick={clearAllPreferences}
-                    className="text-sm sm:text-[10px] bg-gray-800 text-gray-400 border border-gray-700 px-3 sm:px-2 py-1.5 sm:py-1 rounded hover:bg-gray-700 transition-all"
+                    className="text-sm bg-gray-800 text-gray-400 border border-gray-700 px-3 sm:px-2 py-1.5 sm:py-1 rounded hover:bg-gray-700 transition-all"
                   >
-                    Clear All
+                    Clear all
                   </button>
                 </>
               )}
@@ -126,7 +126,7 @@ export default function WhaleBucketSetupPhase({
                 onClick={resetGame}
                 disabled={isSecondary}
                 className={cn(
-                  "text-sm sm:text-[10px] bg-clocktower-blood/10 text-red-400 border border-clocktower-blood/30 px-3 sm:px-2 py-1.5 sm:py-1 rounded hover:bg-clocktower-blood/25 transition-all",
+                  "text-sm bg-clocktower-blood/10 text-red-400 border border-clocktower-blood/30 px-3 sm:px-2 py-1.5 sm:py-1 rounded hover:bg-clocktower-blood/25 transition-all",
                   isSecondary && "opacity-40 cursor-not-allowed"
                 )}
                 title={isSecondary ? "Resetting the game is disabled on secondary devices." : "Reset game"}
@@ -178,7 +178,7 @@ export default function WhaleBucketSetupPhase({
           isLightModeActive={isLightModeActive}
           persistenceKey="whale-bucket-setup-modifiers-expanded"
         />
-        {/* Exclude Characters Widget */}
+        {/* Exclude characters Widget */}
         <div className={cn(
           "p-4 rounded-lg border flex flex-col gap-3 transition-colors duration-300",
           isLightModeActive
@@ -186,7 +186,7 @@ export default function WhaleBucketSetupPhase({
             : "bg-gray-900/60 border-gray-800/50"
         )}>
           <div>
-            <span className={cn("text-xs font-bold block uppercase tracking-wider text-left", isLightModeActive ? "text-gray-700" : "text-gray-300")}>Exclude Characters</span>
+            <span className={cn("text-sm font-semibold block text-left", isLightModeActive ? "text-gray-700" : "text-gray-300")}>Exclude characters</span>
             <span className="text-[10px] text-gray-500 block text-left">These characters will be hidden in selection screens</span>
           </div>
 
@@ -268,7 +268,7 @@ export default function WhaleBucketSetupPhase({
             onClick={onManuallyAssign}
             className="w-full bg-clocktower-blood hover:bg-red-800 text-white py-3 rounded-lg font-bold transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-lg shadow-black/40 flex items-center justify-center gap-2"
           >
-            <Edit size={16} /> Assign Roles
+            <Edit size={16} /> Assign roles
           </button>
         </div>
       </div>

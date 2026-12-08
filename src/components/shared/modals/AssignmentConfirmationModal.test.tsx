@@ -10,9 +10,9 @@ describe('AssignmentConfirmationModal', () => {
     render(<AssignmentConfirmationModal remotePlayerCount={remotePlayerCount} isLightModeActive={false} confirmButtonId="confirm-test" onCancel={vi.fn()} onConfirm={onConfirm} />);
     expect(screen.getByText(remotePlayerCount === 1 ? /1 player has joined/ : /3 players have joined/)).toBeInTheDocument();
     expect(onConfirm).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole('button', { name: 'Open Grimoire' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Open grimoire' }));
     expect(onConfirm).toHaveBeenCalledOnce();
-    expect(screen.getByRole('button', { name: 'Open Grimoire' })).toHaveAttribute('id', 'confirm-test');
+    expect(screen.getByRole('button', { name: 'Open grimoire' })).toHaveAttribute('id', 'confirm-test');
   });
 
   it('cancels from the button or backdrop but keeps clicks inside the dialog contained', () => {

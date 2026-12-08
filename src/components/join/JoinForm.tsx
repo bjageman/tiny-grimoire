@@ -30,7 +30,7 @@ export default function JoinForm({ isLight, code, onCodeChange, name, onNameChan
       )}
 
       <div className="space-y-1">
-        <label className="text-xs font-bold text-gray-500 uppercase tracking-wider">Room Code</label>
+        <label className="text-sm font-semibold text-gray-500">Room code</label>
         <input
           type="text"
           placeholder="e.g. KVTQ"
@@ -45,7 +45,7 @@ export default function JoinForm({ isLight, code, onCodeChange, name, onNameChan
       </div>
 
       <div className="space-y-1">
-        <label className="text-xs font-bold text-gray-500 uppercase tracking-wider">Your Name</label>
+        <label className="text-sm font-semibold text-gray-500">Your name</label>
         <input
           type="text"
           placeholder="Enter your name..."
@@ -68,14 +68,14 @@ export default function JoinForm({ isLight, code, onCodeChange, name, onNameChan
           className="sr-only peer"
         />
         <span aria-hidden="true" className="relative h-5 w-9 shrink-0 rounded-full bg-gray-500 transition-colors peer-checked:bg-clocktower-blood peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 after:absolute after:left-0.5 after:top-0.5 after:h-4 after:w-4 after:rounded-full after:bg-white after:transition-transform peer-checked:after:translate-x-4" />
-        Join as a Spectator
+        Join as a spectator
       </label>
 
       <button
         type="submit"
         className="w-full bg-clocktower-blood text-white rounded-lg py-3 font-bold hover:bg-red-700 transition-colors flex items-center justify-center gap-2 mt-2 shadow-md shadow-clocktower-blood/20"
       >
-        <span>Join Game Room</span>
+        <span>Join game room</span>
         <ArrowRight size={16} />
       </button>
     </form>

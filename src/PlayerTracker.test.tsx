@@ -68,7 +68,7 @@ describe('PlayerTracker', () => {
 
     expect(screen.getByText('Game Notes')).toBeInTheDocument();
     expect(screen.getByPlaceholderText('Enter player name in seating order...')).toBeInTheDocument();
-    expect(screen.getByText('Start Game').closest('button')).toBeDisabled();
+    expect(screen.getByText('Start game').closest('button')).toBeDisabled();
 
     // Add a player
     const input = screen.getByPlaceholderText('Enter player name in seating order...');
@@ -78,7 +78,7 @@ describe('PlayerTracker', () => {
     fireEvent.click(addButton);
 
     expect(screen.getAllByText('Alice')[0]).toBeInTheDocument();
-    expect(screen.getByText('Start Game').closest('button')).not.toBeDisabled();
+    expect(screen.getByText('Start game').closest('button')).not.toBeDisabled();
   });
 
   it('transitions to game phase and displays players in circle with blank characters', () => {
@@ -95,7 +95,7 @@ describe('PlayerTracker', () => {
     });
 
     // Start tracking
-    const startButton = screen.getByText('Start Game');
+    const startButton = screen.getByText('Start game');
     fireEvent.click(startButton);
 
     // Verify we are in game phase (badge appears in both mobile row and desktop grimoire)
@@ -150,7 +150,7 @@ describe('PlayerTracker', () => {
     expect(screen.queryByTitle('Remove Player')).toBeNull();
 
     // 4. Start the tracker game phase
-    const startButton = screen.getByText('Start Game');
+    const startButton = screen.getByText('Start game');
     fireEvent.click(startButton);
 
     // Verify time/dead resets are not passed/rendered
@@ -259,8 +259,8 @@ describe('PlayerTracker', () => {
       fireEvent.click(addButton);
     });
 
-    // Start Game
-    const startGameButton = screen.getByText('Start Game');
+    // Start game
+    const startGameButton = screen.getByText('Start game');
     fireEvent.click(startGameButton);
 
     // Simulate WebSocket sync message
@@ -304,7 +304,7 @@ describe('PlayerTracker', () => {
       fireEvent.click(addButton);
     });
 
-    const startButton = screen.getByText('Start Game');
+    const startButton = screen.getByText('Start game');
     fireEvent.click(startButton);
 
     fireEvent.click(screen.getByRole('button', { name: /menu/i }));
@@ -339,7 +339,7 @@ describe('PlayerTracker', () => {
       fireEvent.click(addButton);
     });
 
-    fireEvent.click(screen.getByText('Start Game'));
+    fireEvent.click(screen.getByText('Start game'));
 
     // Mark Bob dead and give him a private note — neither should leak to a recipient
     const bobRow = Array.from(document.querySelectorAll('[id^="ledger-player-"]'))

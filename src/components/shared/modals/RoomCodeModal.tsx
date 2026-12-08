@@ -64,8 +64,8 @@ export default function RoomCodeModal({ gameCode, joinUrl, onClose, isLightModeA
           </div>
         ) : !syncOnly ? (
           <div className="text-center">
-            <p className={cn('text-xs font-semibold uppercase tracking-widest mb-0.5', isLightModeActive ? 'text-gray-400' : 'text-gray-500')}>
-              Room Code
+            <p className={cn('text-sm font-semibold mb-0.5', isLightModeActive ? 'text-gray-400' : 'text-gray-500')}>
+              Room code
             </p>
             <p className="text-3xl font-mono font-bold tracking-widest text-clocktower-blood">
               {gameCode}
@@ -74,7 +74,7 @@ export default function RoomCodeModal({ gameCode, joinUrl, onClose, isLightModeA
         ) : (
           <div className="text-center">
             <p className="text-sm font-display font-bold uppercase tracking-wider text-clocktower-blood">
-              Sync Co-Storyteller
+              Sync co-storyteller
             </p>
             <p className={cn('text-[11px] font-medium mt-0.5 leading-relaxed', isLightModeActive ? 'text-gray-500' : 'text-gray-450')}>
               Scan the QR code to sync with another device

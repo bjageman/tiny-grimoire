@@ -341,7 +341,7 @@ export default function GrimoireBoard({
 
   const infoBadgeSizeClass = isFullscreen
     ? 'px-3 py-2 text-sm md:px-4 md:py-2.5 md:text-lg lg:text-xl'
-    : 'px-3 py-1.5 text-[10px]';
+    : 'px-3 py-1.5 text-xs';
 
   const playerCount = players.length;
   const seatOffset = playerCount > 0 ? ((rotationOffset % playerCount) + playerCount) % playerCount : 0;
@@ -372,7 +372,7 @@ export default function GrimoireBoard({
             id="grimoire-reset-time-button"
             onClick={onResetTime}
             className={cn(
-              "w-full inline-flex items-center justify-center gap-1 px-3.5 py-1.5 rounded-md text-[10px] md:text-xs font-bold tracking-wider uppercase transition-all shadow-sm border cursor-pointer select-none whitespace-nowrap",
+              "w-full inline-flex items-center justify-center gap-1 px-2 py-2 rounded-md text-xs font-semibold transition-all shadow-sm border cursor-pointer select-none whitespace-nowrap",
               isLightModeActive
                 ? "bg-white border-gray-300 text-gray-700 hover:bg-gray-50 active:bg-gray-100"
                 : "bg-gray-900 border-gray-800 text-gray-300 hover:bg-gray-850 active:bg-gray-800"
@@ -389,13 +389,13 @@ export default function GrimoireBoard({
               id="grimoire-reset-reminders-button"
               onClick={onRemoveAllReminders}
               className={cn(
-                "w-full inline-flex items-center justify-center gap-1 px-3.5 py-1.5 rounded-md text-[10px] md:text-xs font-bold tracking-wider uppercase transition-all shadow-sm border cursor-pointer select-none whitespace-nowrap",
+                "w-full inline-flex items-center justify-center gap-1 px-2 py-2 rounded-md text-xs font-semibold transition-all shadow-sm border cursor-pointer select-none whitespace-nowrap",
                 isLightModeActive
                   ? "bg-white border-gray-300 text-gray-700 hover:bg-gray-50 active:bg-gray-100"
                   : "bg-gray-900 border-gray-800 text-gray-300 hover:bg-gray-850 active:bg-gray-800"
               )}
             >
-              <RotateCcw className="w-3 h-3 shrink-0" /> <span className="text-[9px] md:text-[11px]">Reminders</span>
+              <RotateCcw className="w-3 h-3 shrink-0" /> <span className="text-xs">Reminders</span>
             </button>
           )}
         </div>
@@ -405,7 +405,7 @@ export default function GrimoireBoard({
             id="grimoire-reset-dead-button"
             onClick={onResetDead}
             className={cn(
-              "w-full inline-flex items-center justify-center gap-1 px-3.5 py-1.5 rounded-md text-[10px] md:text-xs font-bold tracking-wider uppercase transition-all shadow-sm border cursor-pointer select-none whitespace-nowrap",
+              "w-full inline-flex items-center justify-center gap-1 px-2 py-2 rounded-md text-xs font-semibold transition-all shadow-sm border cursor-pointer select-none whitespace-nowrap",
               isLightModeActive
                 ? "bg-white border-gray-300 text-gray-700 hover:bg-gray-50 active:bg-gray-100"
                 : "bg-gray-900 border-gray-800 text-gray-300 hover:bg-gray-850 active:bg-gray-800"
@@ -426,7 +426,7 @@ export default function GrimoireBoard({
           id="grimoire-info-row"
           onClick={!isSynced && toggleTimeOfDay ? toggleTimeOfDay : undefined}
           className={cn(
-            "group flex items-center gap-1.5 rounded-md font-bold tracking-wider uppercase select-none border whitespace-nowrap",
+            "group flex items-center gap-1.5 rounded-md font-semibold select-none border whitespace-nowrap",
             infoBadgeSizeClass,
             !isSynced && toggleTimeOfDay ? "cursor-pointer active:opacity-60" : "",
             timeOfDay === 'day'
@@ -444,7 +444,7 @@ export default function GrimoireBoard({
           id="grimoire-alive-badge-mobile"
           onClick={onResetDead}
           className={cn(
-            "flex items-center gap-1.5 rounded-md font-bold tracking-wider uppercase select-none border transition-opacity whitespace-nowrap",
+            "flex items-center gap-1.5 rounded-md font-semibold select-none border transition-opacity whitespace-nowrap",
             infoBadgeSizeClass,
             onResetDead ? "cursor-pointer hover:opacity-70 active:opacity-50" : "",
             isLightModeActive
@@ -491,7 +491,7 @@ export default function GrimoireBoard({
           id="grimoire-time-badge"
           onClick={!isSynced && toggleTimeOfDay ? toggleTimeOfDay : undefined}
           className={cn(
-            "group hidden md:flex absolute top-4 left-4 z-30 items-center gap-1.5 rounded-md font-bold tracking-wider uppercase select-none border min-w-[90px] justify-center whitespace-nowrap",
+            "group hidden md:flex absolute top-4 left-4 z-30 items-center gap-1.5 rounded-md font-semibold select-none border min-w-[90px] justify-center whitespace-nowrap",
             infoBadgeSizeClass,
             !isSynced && toggleTimeOfDay ? "cursor-pointer active:opacity-60" : "",
             timeOfDay === 'day'
@@ -510,7 +510,7 @@ export default function GrimoireBoard({
           id="grimoire-alive-badge"
           onClick={onResetDead}
           className={cn(
-            "hidden md:flex absolute top-4 right-4 z-30 flex-col items-end gap-0.5 rounded-md font-bold tracking-wider uppercase select-none border transition-opacity text-right leading-tight",
+            "hidden md:flex absolute top-4 right-4 z-30 flex-col items-end gap-0.5 rounded-md font-semibold select-none border transition-opacity text-right leading-tight",
             infoBadgeSizeClass,
             onResetDead ? "cursor-pointer hover:opacity-70 active:opacity-50" : "",
             isLightModeActive

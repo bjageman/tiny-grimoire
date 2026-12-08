@@ -104,7 +104,7 @@ export default function GamePhase({
   isSecondary = false,
   enableReminders = true,
   includeAllScriptReminders = false,
-  travelerCardTitle = 'Add Traveler',
+  travelerCardTitle = 'Add traveler',
   demonBluffs = [],
   onUpdateDemonBluffs,
   gameLog,
@@ -299,7 +299,7 @@ export default function GamePhase({
         {/* Active Script Display */}
         {renderScriptButton('game-script-button', 'hidden md:flex')}
 
-        {/* Standard Base Distribution */}
+        {/* Standard Base distribution */}
         {players.length >= 5 && (() => {
           const travelerCountInPlay = players.filter(p => {
             if (!p.roleId) return false;
@@ -318,7 +318,7 @@ export default function GamePhase({
           );
         })()}
 
-        {/* Demon Bluffs — always dark, unaffected by theme */}
+        {/* Demon bluffs — always dark, unaffected by theme */}
         {!isSynced && onUpdateDemonBluffs && (
           <DemonBluffs
             demonBluffs={demonBluffs}
@@ -330,7 +330,7 @@ export default function GamePhase({
           />
         )}
 
-        {/* Declare Winner */}
+        {/* Declare winner */}
         {!isSynced && onDeclareWinner && (
           <div className={cn(
             'rounded-lg border p-3.5 space-y-2.5 transition-colors duration-300',
@@ -340,9 +340,9 @@ export default function GamePhase({
             isSecondary && 'opacity-40'
           )}>
             <h4 className={cn(
-              'text-xs uppercase font-bold tracking-wider',
+              'text-sm font-semibold',
               isLightModeActive ? 'text-gray-600' : 'text-gray-500'
-            )}>Declare Winner</h4>
+            )}>Declare winner</h4>
             <div className="flex gap-2">
               <button
                 type="button"
@@ -356,7 +356,7 @@ export default function GamePhase({
                 )}
                 title={isSecondary ? "Declaring a winner is disabled on secondary devices." : undefined}
               >
-                🌟 Good Wins
+                🌟 Good wins
               </button>
               <button
                 type="button"
@@ -370,13 +370,13 @@ export default function GamePhase({
                 )}
                 title={isSecondary ? "Declaring a winner is disabled on secondary devices." : undefined}
               >
-                😈 Evil Wins
+                😈 Evil wins
               </button>
             </div>
           </div>
         )}
 
-        {/* Add Traveler */}
+        {/* Add traveler */}
         {!isSynced && (
           <AddTravelerCard
             isLightModeActive={isLightModeActive}
@@ -414,7 +414,7 @@ export default function GamePhase({
           }}
         />
 
-        {/* Game Log */}
+        {/* Game log */}
         {!isSynced && onDownloadLog && (
           <GameLogCard
             isLightModeActive={isLightModeActive}

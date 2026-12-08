@@ -326,7 +326,7 @@ export default function NightOrderWidget({
       )}
     >
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-dashed border-gray-300 dark:border-gray-800">
+      <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-3 pb-3 border-b border-dashed border-gray-300 dark:border-gray-800">
         <div className="min-w-0">
           <h3>
             <button
@@ -355,10 +355,10 @@ export default function NightOrderWidget({
         </div>
 
         {/* Controls */}
-        <div className="flex items-center gap-2 self-end sm:self-auto">
+        <div className="grid w-full grid-cols-[1fr_auto] gap-2 sm:flex sm:w-auto sm:items-center sm:self-auto">
           <div
             className={cn(
-              "whitespace-nowrap flex items-center gap-1 px-2.5 py-2.5 rounded-md text-[9px] font-bold tracking-wider uppercase border select-none min-w-[68px] justify-center",
+              "whitespace-nowrap flex items-center gap-1 px-2.5 py-2.5 rounded-md text-xs font-semibold border select-none min-w-[68px] justify-center",
               timeOfDay === 'day'
                 ? "bg-white border-[#d4d4d8] text-[#3f3f46]"
                 : "bg-[#1f1f23]/80 border-[#27272a] text-[#a1a1aa]"
@@ -368,28 +368,28 @@ export default function NightOrderWidget({
           </div>
 
           {/* Tabs */}
-          <div className="flex bg-gray-200 dark:bg-gray-900 rounded-lg p-0.5 text-xs font-semibold">
+          <div className="col-span-2 row-start-1 flex bg-gray-200 dark:bg-gray-900 rounded-lg p-0.5 text-sm font-semibold">
             <button
               onClick={() => setActiveTab('first')}
               className={cn(
-                "px-2.5 py-1 rounded-md transition-all",
+                "flex-1 whitespace-nowrap px-2.5 py-1.5 rounded-md transition-all sm:flex-none",
                 activeTab === 'first'
                   ? "bg-clocktower-blood text-white shadow-sm"
                   : "text-gray-500 hover:text-gray-700 dark:hover:text-gray-300"
               )}
             >
-              First Night
+              First night
             </button>
             <button
               onClick={() => setActiveTab('other')}
               className={cn(
-                "px-2.5 py-1 rounded-md transition-all",
+                "flex-1 whitespace-nowrap px-2.5 py-1.5 rounded-md transition-all sm:flex-none",
                 activeTab === 'other'
                   ? "bg-clocktower-blood text-white shadow-sm"
                   : "text-gray-500 hover:text-gray-700 dark:hover:text-gray-300"
               )}
             >
-              Other Nights
+              Other nights
             </button>
           </div>
 

@@ -96,14 +96,14 @@ async function settleIntoWaitingRoom(page, log, timeoutMs) {
 
   if (await page.getByText('Submit Your Preferences').isVisible()) {
     // Whale-Bucket only: pick a random role for each of the 4 teams via the
-    // picker's own "Select Random" button (opens that team's modal, picks a
+    // picker's own "Select random" button (opens that team's modal, picks a
     // random eligible role, and closes the modal), then submit. Preferences
     // are technically optional, but this exercises the real selection flow
     // instead of just leaving it empty.
     for (const team of ['townsfolk', 'outsider', 'minion', 'demon']) {
       await randomDelay(200, 800);
       await page.getByRole('button', { name: new RegExp(`Select ${team} preference`, 'i') }).click();
-      await page.getByRole('button', { name: 'Select Random' }).click();
+      await page.getByRole('button', { name: 'Select random' }).click();
     }
     log('picked random preferences for all 4 teams');
     await randomDelay(300, 1500);

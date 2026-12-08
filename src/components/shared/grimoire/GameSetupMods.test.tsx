@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import GameSetupMods from './GameSetupMods';
 
-describe('Setup Modifiers', () => {
+describe('Setup modifiers', () => {
   const defaultProps = {
     sentinelOutsiderDelta: 0,
     setSentinelOutsiderDelta: vi.fn(),
@@ -10,7 +10,7 @@ describe('Setup Modifiers', () => {
     setPopeEnabled: vi.fn(),
   };
 
-  it('uses the Setup Modifiers label and exposes the Pope setting', () => {
+  it('uses the Setup modifiers label and exposes the Pope setting', () => {
     render(<GameSetupMods {...defaultProps} />);
 
     fireEvent.click(screen.getByRole('button', { name: /setup modifiers/i }));

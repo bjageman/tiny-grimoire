@@ -28,16 +28,16 @@ export default function BaseDistributionCard({
       isLightModeActive={isLightModeActive}
       className={cn('text-left', isLightModeActive && 'text-clocktower-night')}
     >
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <h4 className={cn(
-          'text-xs uppercase font-bold tracking-wider',
+          'text-sm font-semibold',
           isLightModeActive ? 'text-gray-600' : 'text-gray-500'
-        )}>{showCurrent && currentDist ? 'Current Distribution' : 'Base Distribution'}</h4>
+        )}>{showCurrent && currentDist ? 'Current distribution' : 'Base distribution'}</h4>
         {currentDist && (
           <label
             htmlFor={`${id}-current-toggle`}
             className={cn(
-              'flex cursor-pointer items-center gap-1.5 text-[9px] font-bold uppercase tracking-wide',
+              'flex cursor-pointer items-center gap-1.5 text-xs font-semibold',
               isLightModeActive ? 'text-gray-600' : 'text-gray-500'
             )}
           >
@@ -53,21 +53,21 @@ export default function BaseDistributionCard({
       </div>
 
       {playerCount >= 5 ? (
-        <div className="grid text-center text-[10px] font-mono grid-cols-4 gap-x-1 gap-y-2.5">
+        <div className="grid text-center text-[10px] font-mono grid-cols-2 sm:grid-cols-4 md:grid-cols-2 xl:grid-cols-4 gap-x-1 gap-y-2.5">
           <div className="min-w-0">
-            <div className="text-[9px] font-bold uppercase tracking-wide text-gray-500 font-sans truncate">Townsfolk</div>
+            <div className="text-xs font-semibold text-gray-500 font-sans">Townsfolk</div>
             <div className="font-bold text-lg leading-none mt-0.5 text-clocktower-townsfolk">{displayedDist.townsfolk}</div>
           </div>
           <div className="min-w-0">
-            <div className="text-[9px] font-bold uppercase tracking-wide text-gray-500 font-sans truncate">Outsiders</div>
+            <div className="text-xs font-semibold text-gray-500 font-sans">Outsiders</div>
             <div className="font-bold text-lg leading-none mt-0.5 text-clocktower-outsider">{displayedDist.outsider}</div>
           </div>
           <div className="min-w-0">
-            <div className="text-[9px] font-bold uppercase tracking-wide text-gray-500 font-sans truncate">Minions</div>
+            <div className="text-xs font-semibold text-gray-500 font-sans">Minions</div>
             <div className="font-bold text-lg leading-none mt-0.5 text-clocktower-minion">{displayedDist.minion}</div>
           </div>
           <div className="min-w-0">
-            <div className="text-[9px] font-bold uppercase tracking-wide text-gray-500 font-sans truncate">Demons</div>
+            <div className="text-xs font-semibold text-gray-500 font-sans">Demons</div>
             <div className="font-bold text-lg leading-none mt-0.5 text-clocktower-demon">{displayedDist.demon}</div>
           </div>
         </div>

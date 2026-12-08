@@ -139,7 +139,7 @@ describe('GamePhase - Script Modal Integration', () => {
     const card = within(document.getElementById('standard-base-distribution')!);
 
     fireEvent.click(card.getByLabelText('Current'));
-    expect(card.getByText('Current Distribution')).toBeInTheDocument();
+    expect(card.getByText('Current distribution')).toBeInTheDocument();
     expect(card.getByText('Townsfolk').parentElement).toHaveTextContent('2');
     expect(card.getByText('Outsiders').parentElement).toHaveTextContent('1');
     unmount();
@@ -193,7 +193,7 @@ describe('GamePhase - Script Modal Integration', () => {
   });
 });
 
-describe('GamePhase - Demon Bluffs candidate list', () => {
+describe('GamePhase - Demon bluffs candidate list', () => {
   const mockPlayers: Player[] = [
     { id: '1', name: 'Alice', roleId: 'washerwoman', isDead: false }, // assigned Townsfolk
     { id: '2', name: 'Bob', roleId: 'poisoner', isDead: false }, // assigned Minion
@@ -244,10 +244,10 @@ describe('GamePhase - Demon Bluffs candidate list', () => {
     expect(picker.queryByText('Poisoner')).toBeNull();
   });
 
-  it('checking "Lunatic Mode" offers assigned good roles too, but still excludes evil roles', () => {
+  it('checking "Lunatic mode" offers assigned good roles too, but still excludes evil roles', () => {
     render(<GamePhase {...defaultProps} />);
 
-    fireEvent.click(screen.getByLabelText('Lunatic Mode'));
+    fireEvent.click(screen.getByLabelText('Lunatic mode'));
     fireEvent.click(screen.getByText('Bluff 1…'));
     const picker = within(screen.getByPlaceholderText('Search roles...').parentElement!.parentElement!);
 
@@ -364,10 +364,10 @@ describe('GamePhase - Reset Reminders confirmation', () => {
     expect(evilWinsBtn.className).toContain('opacity-50');
   });
 
-  it('defaults the Grimoire Ledger Reference to collapsed, and expands/re-collapses on click', () => {
+  it('defaults the Grimoire ledger reference to collapsed, and expands/re-collapses on click', () => {
     render(<GamePhase {...defaultProps} />);
 
-    const toggle = screen.getByRole('button', { name: /Grimoire Ledger Reference/i });
+    const toggle = screen.getByRole('button', { name: /Grimoire ledger reference/i });
     const ledgerList = document.getElementById('ledger-player-1')!.parentElement!;
 
     expect(toggle).toHaveAttribute('aria-expanded', 'false');

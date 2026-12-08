@@ -6,7 +6,7 @@ import AddTravelerCard from './AddTravelerCard';
 function Card({ onAdd, spectators = [{ id: 'viewer', name: 'Vera' }] }: { onAdd: (id?: string) => void; spectators?: { id: string; name: string }[] }) {
   const [name, setName] = useState('');
   const [roleId, setRoleId] = useState('beggar');
-  return <AddTravelerCard isLightModeActive={false} title="Add Traveler" name={name} onNameChange={setName} roleId={roleId} onRoleIdChange={setRoleId} disabled={false} spectators={spectators} onAdd={onAdd} />;
+  return <AddTravelerCard isLightModeActive={false} title="Add traveler" name={name} onNameChange={setName} roleId={roleId} onRoleIdChange={setRoleId} disabled={false} spectators={spectators} onAdd={onAdd} />;
 }
 
 describe('AddTravelerCard search suggestions', () => {

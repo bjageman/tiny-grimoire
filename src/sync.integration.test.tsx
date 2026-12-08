@@ -83,15 +83,15 @@ describe('Game sync regressions', () => {
     const receive = (message: unknown) => act(() => transport.callbacks.get('REVW')!(message));
     const update = { type: 'game_update', players: [{ id: 'alice', name: 'Alice', roleId: 'imp' }] };
     receive(update);
-    expect(within(screen.container).queryByText('Your Character Token')).toBeNull();
+    expect(within(screen.container).queryByRole('button', { name: 'Open Player Game Tracker' })).toBeNull();
     receive({ type: 'code_valid', gameType: 'standard', phase: 'game', playerId: 'alice' });
     receive(update);
     expect(within(screen.container).getByText('Game in Progress')).toBeInTheDocument();
-    expect(within(screen.container).queryByText('Your Character Token')).toBeNull();
+    expect(within(screen.container).queryByRole('button', { name: 'Open Player Game Tracker' })).toBeNull();
     receive({ type: 'game_reset', gameType: 'standard' });
     receive({ type: 'code_valid', gameType: 'standard', phase: 'setup', playerId: 'alice' });
     receive(update);
-    expect(within(screen.container).getByText('Your Character Token')).toBeInTheDocument();
+    expect(within(screen.container).getByRole('heading', { name: 'Imp' })).toBeInTheDocument();
   });
 
   it.each(['standard', 'whale-bucket'])('does not reveal a character when joining an active %s game', gameType => {
@@ -596,7 +596,7 @@ describe('Game sync regressions', () => {
     act(() => transport.callbacks.get('REVW')!({ type: 'game_update', players: [{ id: 'viewer', name: 'Vera', roleId: 'beggar', isDead: false }] }));
     expect(join.container.querySelector('#waiting-screen')).toBeNull();
     expect(within(join.container).getByText('Game in Progress')).toBeInTheDocument();
-    expect(within(join.container).queryByText('Your Character Token')).toBeNull();
+    expect(within(join.container).queryByRole('button', { name: 'Open Player Game Tracker' })).toBeNull();
     expect(within(join.container).queryByRole('img', { name: 'Beggar' })).toBeNull();
   });
 

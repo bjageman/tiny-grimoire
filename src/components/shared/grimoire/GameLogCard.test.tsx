@@ -16,7 +16,7 @@ describe('GameLogCard', () => {
       onDownloadLog: vi.fn(),
     };
     const { unmount } = render(<GameLogCard {...props} />);
-    const toggle = screen.getByRole('button', { name: 'Game Log' });
+    const toggle = screen.getByRole('button', { name: 'Game log' });
 
     expect(toggle).toHaveAttribute('aria-expanded', 'true');
     expect(screen.getByText('[Night 1] The game began.')).toBeInTheDocument();
@@ -31,7 +31,7 @@ describe('GameLogCard', () => {
     unmount();
 
     render(<GameLogCard {...props} />);
-    expect(screen.getByRole('button', { name: 'Game Log' })).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.getByRole('button', { name: 'Game log' })).toHaveAttribute('aria-expanded', 'false');
     localStorage.removeItem('game-log-expanded');
   });
 });

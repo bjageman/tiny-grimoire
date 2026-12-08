@@ -34,8 +34,8 @@ describe('ScriptSelectionPanel', () => {
     expect(input).toHaveAttribute('id', 'script-upload-input');
     expect(input).toHaveAttribute('accept', '.json');
     expect(screen.getByTitle('Click to upload script JSON')).toHaveAttribute('id', 'script-upload-button');
-    fireEvent.click(screen.getByRole('button', { name: 'Select a Preset Script' }));
-    fireEvent.click(screen.getByRole('button', { name: 'View All Roles' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Select a preset script' }));
+    fireEvent.click(screen.getByRole('button', { name: 'View all roles' }));
     expect(props.onSelectPreset).toHaveBeenCalledOnce();
     expect(props.onViewScript).toHaveBeenCalledOnce();
   });
@@ -44,9 +44,9 @@ describe('ScriptSelectionPanel', () => {
     const props = makeProps();
     render(<ScriptSelectionPanel {...props} hasCustomScript scriptAuthor="Alice" isLightModeActive />);
     expect(screen.getByText('by Alice — Click to change')).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Select a Preset Script' })).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: 'Clear Script' }));
-    fireEvent.click(screen.getByRole('button', { name: 'View Script' }));
+    expect(screen.queryByRole('button', { name: 'Select a preset script' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Clear script' }));
+    fireEvent.click(screen.getByRole('button', { name: 'View script' }));
     expect(props.onClear).toHaveBeenCalledOnce();
     expect(props.onViewScript).toHaveBeenCalledOnce();
   });
@@ -56,10 +56,10 @@ describe('ScriptSelectionPanel', () => {
     render(<ScriptSelectionPanel {...props} hasCustomScript={hasCustomScript} isSynced emptyScriptIcon="🌐" />);
     expect(screen.getByText(/Synced from Storyteller/)).toBeInTheDocument();
     expect(screen.queryByTitle('Click to upload script JSON')).toBeNull();
-    expect(screen.queryByRole('button', { name: 'Select a Preset Script' })).toBeNull();
-    expect(screen.queryByRole('button', { name: 'Clear Script' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Select a preset script' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Clear script' })).toBeNull();
     expect(screen.queryByTitle('What is this?')).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: hasCustomScript ? 'View Script' : 'View All Roles' }));
+    fireEvent.click(screen.getByRole('button', { name: hasCustomScript ? 'View script' : 'View all roles' }));
     expect(props.onViewScript).toHaveBeenCalledOnce();
     expect(props.onUpload).not.toHaveBeenCalled();
     expect(props.onClear).not.toHaveBeenCalled();

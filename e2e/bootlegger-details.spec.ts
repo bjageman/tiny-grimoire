@@ -31,7 +31,7 @@ for (const { name, viewport } of [
         'xaan', 'marionette', 'nodashii', 'ojo', 'kazali', 'fanggu', 'bootlegger',
       ])),
     });
-    await page.getByRole('button', { name: 'View Script', exact: true }).click();
+    await page.getByRole('button', { name: 'View script', exact: true }).click();
     await page.getByText('Bootlegger', { exact: true }).click();
 
     const modal = page.locator('#script-character-details-modal');

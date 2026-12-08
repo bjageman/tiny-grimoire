@@ -1328,7 +1328,7 @@ describe('Storyteller Grimoire Bug Fixes', () => {
       await new Promise(resolve => setTimeout(resolve, 100));
     });
 
-    fireEvent.click(within(storyteller.container).getByText('🌟 Good Wins'));
+    fireEvent.click(within(storyteller.container).getByText('🌟 Good wins'));
 
     expect(within(storyteller.container).getByText(/Declare Good the winner\?/i)).toBeInTheDocument();
 
@@ -1357,7 +1357,7 @@ describe('Storyteller Grimoire Bug Fixes', () => {
       await new Promise(resolve => setTimeout(resolve, 100));
     });
 
-    fireEvent.click(within(storyteller.container).getByText('🌟 Good Wins'));
+    fireEvent.click(within(storyteller.container).getByText('🌟 Good wins'));
 
     expect(within(storyteller.container).getByText(/Declare Good the winner\?/i)).toBeInTheDocument();
 
@@ -1397,7 +1397,7 @@ describe('Storyteller Grimoire Bug Fixes', () => {
     expect(openBtn).not.toBeNull();
     expect(openBtn.disabled).toBe(false);
 
-    // Open Grimoire → confirmation modal appears instead of silently starting.
+    // Open grimoire → confirmation modal appears instead of silently starting.
     fireEvent.click(openBtn);
     expect(within(storyteller.container).getByText('Send character assignments?')).toBeInTheDocument();
 
@@ -1458,7 +1458,7 @@ describe('Storyteller Grimoire Bug Fixes', () => {
     expect(scrollIntoView).toHaveBeenCalledWith({ behavior: 'smooth', block: 'start' });
     scrollIntoView.mockRestore();
 
-    // Bob still has no character, so "Open Grimoire" is disabled
+    // Bob still has no character, so "Open grimoire" is disabled
     const openGrimBtn = storyteller.container.querySelector('#open-grimoire-button');
     expect(openGrimBtn).toBeDisabled();
 
@@ -1769,7 +1769,7 @@ describe('Storyteller Grimoire Bug Fixes', () => {
     storyteller.unmount();
   });
 
-  it('disables Open Grimoire when there are failures, and enables it when override failures checkbox is checked', async () => {
+  it('disables Open grimoire when there are failures, and enables it when override failures checkbox is checked', async () => {
     const PLAYERS = [
       { id: 'p1', name: 'Alice', roleId: 'imp' },
       { id: 'p2', name: 'Bob', roleId: 'washerwoman' },
@@ -1788,7 +1788,7 @@ describe('Storyteller Grimoire Bug Fixes', () => {
     window.location.hash = '#/standard';
     const storyteller = render(<StandardSetup theme="dark" toggleTheme={vi.fn()} />);
 
-    // Retrieve the Open Grimoire button
+    // Retrieve the Open grimoire button
     const openGrimBtn = storyteller.container.querySelector('#open-grimoire-button');
     expect(openGrimBtn).not.toBeNull();
     // It should be disabled because there is a duplicate Imp (which is a failure)

@@ -29,7 +29,7 @@ export default function AddTravelerCard({ isLightModeActive, title, name, onName
       className={cn('space-y-3', isLightModeActive && 'text-clocktower-night')}
     >
       <h4 className={cn(
-        'text-xs uppercase font-bold tracking-wider',
+        'text-sm font-semibold',
         isLightModeActive ? 'text-gray-600' : 'text-gray-500'
       )}>{title}</h4>
       <div className="flex flex-col gap-2">

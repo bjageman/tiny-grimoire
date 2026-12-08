@@ -26,13 +26,13 @@ export default function DisclosureHeader({ label, isExpanded, onToggle, controls
       aria-controls={controlsId}
       className={cn(
         'flex w-full items-center gap-1.5',
-        !prominent && 'text-xs font-bold uppercase tracking-wider',
+        !prominent && 'text-sm font-semibold',
         !prominent && (isLightModeActive ? 'text-gray-600' : 'text-gray-500'),
         className
       )}
     >
       {icon}
-      <span className={cn(prominent && 'font-semibold text-xs tracking-wide uppercase', prominent && (isLightModeActive ? 'text-gray-700' : 'text-gray-300'))}>{label}</span>
+      <span className={cn(prominent && 'font-semibold text-sm', prominent && (isLightModeActive ? 'text-gray-700' : 'text-gray-300'))}>{label}</span>
       {children}
       <ChevronDown
         size={prominent ? 16 : 14}

@@ -71,7 +71,7 @@ describe('Game sync regressions', () => {
     const screen = render(<JoinPage theme="dark" toggleTheme={vi.fn()} />);
     const view = within(screen.container);
     fireEvent.change(view.getByPlaceholderText('Enter your name...'), { target: { value: 'Alice' } });
-    fireEvent.click(view.getByRole('button', { name: 'Join Game Room' }));
+    fireEvent.click(view.getByRole('button', { name: 'Join game room' }));
     act(() => transport.callbacks.get('PREF')!({ type: 'code_valid', gameType: 'whale-bucket', phase: 'setup', playerId: 'alice' }));
     const sender = transport.senders.get('PREF')!;
     const submit = view.getByRole('button', { name: 'Submit Character Preferences' });
@@ -123,7 +123,7 @@ describe('Game sync regressions', () => {
     sessionStorage.setItem('botc-player-id', 'alice');
     const screen = render(<JoinPage theme="dark" toggleTheme={vi.fn()} />);
     fireEvent.change(within(screen.container).getByPlaceholderText('Enter your name...'), { target: { value: 'Alice' } });
-    fireEvent.click(within(screen.container).getByRole('button', { name: 'Join Game Room' }));
+    fireEvent.click(within(screen.container).getByRole('button', { name: 'Join game room' }));
     const receive = (message: unknown) => act(() => transport.callbacks.get('REVW')!(message));
     receive({ type: 'code_valid', gameType, phase: 'game', playerId: 'alice' });
     for (const type of ['game_update', 'game_started', 'game_update']) {
@@ -242,9 +242,9 @@ describe('Game sync regressions', () => {
     window.location.hash = '#/join?code=REVW';
     sessionStorage.setItem('botc-player-id', 'another-steve');
     const screen = render(<JoinPage theme="dark" toggleTheme={vi.fn()} />);
-    if (asSpectator) fireEvent.click(within(screen.container).getByRole('switch', { name: 'Join as a Spectator' }));
+    if (asSpectator) fireEvent.click(within(screen.container).getByRole('switch', { name: 'Join as a spectator' }));
     fireEvent.change(within(screen.container).getByPlaceholderText('Enter your name...'), { target: { value: 'Steve' } });
-    fireEvent.click(within(screen.container).getByRole('button', { name: 'Join Game Room' }));
+    fireEvent.click(within(screen.container).getByRole('button', { name: 'Join game room' }));
     const receive = (message: unknown) => act(() => transport.callbacks.get('REVW')!(message));
     const players = [{ id: 'synced-steve', name: 'Steve', roleId: 'imp' }];
     receive({ type: 'setup_update', gameType: 'standard', players });
@@ -258,7 +258,7 @@ describe('Game sync regressions', () => {
     receive({ type: 'setup_update', gameType: 'standard', players });
     receive({ type: 'game_update', gameType: 'standard', players });
     expect(sessionStorage.getItem('joined-code')).toBeNull();
-    expect(within(screen.container).getByRole('button', { name: 'Join Game Room' })).toBeInTheDocument();
+    expect(within(screen.container).getByRole('button', { name: 'Join game room' })).toBeInTheDocument();
     transport.senders.get('REVW')!.mockClear();
     act(() => vi.advanceTimersByTime(10_000));
     expect(transport.senders.get('REVW')).not.toHaveBeenCalled();
@@ -392,11 +392,11 @@ describe('Game sync regressions', () => {
     window.location.hash = '#/join?code=REVW';
     const screen = render(<JoinPage theme="dark" toggleTheme={vi.fn()} />);
     fireEvent.change(within(screen.container).getByPlaceholderText('Enter your name...'), { target: { value: 'Alice' } });
-    fireEvent.click(within(screen.container).getByRole('button', { name: 'Join Game Room' }));
+    fireEvent.click(within(screen.container).getByRole('button', { name: 'Join game room' }));
     act(() => transport.callbacks.get('REVW')!({ type, playerId: sessionStorage.getItem('botc-player-id') }));
     expect(screen.container.querySelector('#dialog-modal')).toHaveTextContent('You have been removed from the game by the storyteller');
     expect(sessionStorage.getItem('joined-code')).toBeNull();
-    expect(within(screen.container).getByRole('button', { name: 'Join Game Room' })).toBeInTheDocument();
+    expect(within(screen.container).getByRole('button', { name: 'Join game room' })).toBeInTheDocument();
     const sender = transport.senders.get('REVW')!;
     sender.mockClear();
     act(() => vi.advanceTimersByTime(10_000));
@@ -447,11 +447,11 @@ describe('Game sync regressions', () => {
     vi.useFakeTimers();
     window.location.hash = '#/join?code=REVW';
     const screen = render(<JoinPage theme="dark" toggleTheme={vi.fn()} />);
-    const spectatorSwitch = within(screen.container).getByRole('switch', { name: 'Join as a Spectator' });
+    const spectatorSwitch = within(screen.container).getByRole('switch', { name: 'Join as a spectator' });
     expect(spectatorSwitch).not.toBeChecked();
     fireEvent.click(spectatorSwitch);
     fireEvent.change(within(screen.container).getByPlaceholderText('Enter your name...'), { target: { value: 'Vera' } });
-    fireEvent.click(within(screen.container).getByRole('button', { name: 'Join Game Room' }));
+    fireEvent.click(within(screen.container).getByRole('button', { name: 'Join game room' }));
     const sender = transport.senders.get('REVW')!;
     expect(sender).toHaveBeenLastCalledWith(expect.objectContaining({ type: 'spectator_join', name: 'Vera' }));
     act(() => vi.advanceTimersByTime(1500));
@@ -465,7 +465,7 @@ describe('Game sync regressions', () => {
     window.location.hash = '#/join?code=REVW';
     const screen = render(<JoinPage theme="dark" toggleTheme={vi.fn()} />);
     fireEvent.change(within(screen.container).getByPlaceholderText('Enter your name...'), { target: { value: 'Alice' } });
-    fireEvent.click(within(screen.container).getByRole('button', { name: 'Join Game Room' }));
+    fireEvent.click(within(screen.container).getByRole('button', { name: 'Join game room' }));
     const playerId = sessionStorage.getItem('botc-player-id');
     act(() => transport.callbacks.get('REVW')!({ type: 'code_valid', playerId, gameType: 'standard' }));
     act(() => transport.callbacks.get('REVW')!({ type: 'code_valid', playerId, gameType: 'standard', spectator: true, players: [] }));
@@ -581,7 +581,7 @@ describe('Game sync regressions', () => {
     window.location.hash = '#/join?code=REVW';
     const screen = render(<JoinPage theme="dark" toggleTheme={vi.fn()} />);
     fireEvent.change(within(screen.container).getByPlaceholderText('Enter your name...'), { target: { value: 'Vera' } });
-    fireEvent.click(within(screen.container).getByRole('button', { name: 'Join Game Room' }));
+    fireEvent.click(within(screen.container).getByRole('button', { name: 'Join game room' }));
     act(() => transport.callbacks.get('REVW')!({
       type: 'code_valid', playerId: sessionStorage.getItem('botc-player-id'), gameType: 'standard', spectator: true,
       scriptName: 'Trouble Brewing', scriptAuthor: 'The Pandemonium Institute', torEnabled: true,

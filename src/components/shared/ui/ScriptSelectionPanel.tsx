@@ -23,7 +23,7 @@ interface ScriptSelectionPanelProps {
 export default function ScriptSelectionPanel({ scriptName, scriptAuthor, hasCustomScript, isLightModeActive, isSynced = false, fileInputRef, onUpload, onClear, onSelectPreset, onViewScript, uploadInputId, uploadButtonId, emptyScriptIcon = '📜', uploadHint = 'Click to upload .json' }: ScriptSelectionPanelProps) {
   const scriptIcon = hasCustomScript ? '📜' : emptyScriptIcon;
   const actionClassName = cn(
-    'w-full text-center bg-transparent border py-2.5 rounded text-xs font-semibold transition-all',
+    'w-full text-center bg-transparent border py-2.5 rounded text-sm font-semibold transition-all',
     isLightModeActive
       ? 'hover:bg-gray-200/50 border-gray-300 text-black hover:text-black'
       : 'hover:bg-gray-800 border-gray-800 text-white hover:text-white'
@@ -74,23 +74,23 @@ export default function ScriptSelectionPanel({ scriptName, scriptAuthor, hasCust
               type="button"
               onClick={onClear}
               className={cn(
-                'w-full text-center bg-transparent border py-2.5 rounded text-xs font-semibold transition-all',
+                'w-full text-center bg-transparent border py-2.5 rounded text-sm font-semibold transition-all',
                 isLightModeActive
                   ? 'hover:bg-red-50 border-gray-300 text-red-600 hover:text-red-700'
                   : 'hover:bg-gray-800 border-gray-800 text-red-400 hover:text-red-300'
               )}
             >
-              Clear Script
+              Clear script
             </button>
           ) : (
             <button id="preset-script-button" type="button" onClick={onSelectPreset} className={actionClassName}>
-              Select a Preset Script
+              Select a preset script
             </button>
           )}
         </>
       )}
       <button id="game-script-button" type="button" onClick={onViewScript} className={actionClassName}>
-        {hasCustomScript ? 'View Script' : 'View All Roles'}
+        {hasCustomScript ? 'View script' : 'View all roles'}
       </button>
     </>
   );

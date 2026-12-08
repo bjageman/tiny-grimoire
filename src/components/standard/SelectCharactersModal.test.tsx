@@ -28,7 +28,7 @@ describe('SelectCharactersModal', () => {
 
   it('renders correctly and displays list of roles grouped by team', () => {
     render(<SelectCharactersModal {...defaultProps} />);
-    expect(screen.getByRole('heading', { name: 'Setup Bag' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Setup bag' })).toBeInTheDocument();
     expect(screen.getByText('Chef')).toBeInTheDocument();
     expect(screen.getByText('Washerwoman')).toBeInTheDocument();
     expect(screen.getByText('Poisoner')).toBeInTheDocument();
@@ -43,7 +43,7 @@ describe('SelectCharactersModal', () => {
 
     expect(onClose).toHaveBeenCalledOnce();
     rerender(<SelectCharactersModal {...defaultProps} isOpen={false} onClose={onClose} />);
-    expect(screen.queryByRole('heading', { name: 'Setup Bag' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Setup bag' })).not.toBeInTheDocument();
   });
 
   it('displays roles in the original script JSON order by default and sorts alphabetically when toggled', () => {

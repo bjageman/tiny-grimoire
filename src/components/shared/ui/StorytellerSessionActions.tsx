@@ -11,10 +11,10 @@ export default function StorytellerSessionActions({ mobile, isLightModeActive, o
   return (
     <div className="flex justify-center gap-2">
       <HeaderCodeBadge mobile={mobile} isLightModeActive={isLightModeActive} onClick={onSyncStoryteller} title="Sync a co-storyteller device">
-        Sync Co-Storyteller
+        Sync co-storyteller
       </HeaderCodeBadge>
       <HeaderCodeBadge mobile={mobile} isLightModeActive={isLightModeActive} onClick={onAddSpectator} title="Share join code with a spectator">
-        Add Spectator
+        Add spectator
       </HeaderCodeBadge>
     </div>
   );

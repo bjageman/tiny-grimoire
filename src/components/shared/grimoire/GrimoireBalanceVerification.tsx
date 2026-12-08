@@ -28,7 +28,7 @@ export default function GrimoireBalanceVerification({
       className="p-3 text-left"
     >
       <DisclosureHeader
-        label="Grimoire Balance Verification"
+        label="Grimoire balance verification"
         isExpanded={isExpanded}
         onToggle={toggleExpanded}
         controlsId="grimoire-balance-character-counts"
@@ -49,7 +49,7 @@ export default function GrimoireBalanceVerification({
             <span
               key={idx}
               className={cn(
-                "text-[9px] border px-1.5 py-0.5 rounded font-medium transition-colors duration-300",
+                "text-xs border px-1.5 py-0.5 rounded font-medium transition-colors duration-300",
                 isLightModeActive
                   ? "bg-clocktower-blood/5 border-clocktower-blood/20 text-clocktower-blood"
                   : "bg-clocktower-blood/10 border-clocktower-blood/30 text-clocktower-parchment/80"
@@ -73,32 +73,32 @@ export default function GrimoireBalanceVerification({
           )}
         >
           <div>
-            <div className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-gray-500 font-sans">Tfolk</div>
+            <div className="text-xs font-semibold text-gray-500 font-sans">Tfolk</div>
             <div className={cn("font-bold text-xs mt-0.5", validationSummary.isTownsfolkValid ? "text-clocktower-townsfolk" : (isLightModeActive ? "text-amber-700" : "text-yellow-500"))}>
               {validationSummary.counts.townsfolk} / {validationSummary.expectedTownsfolkLabel}
             </div>
           </div>
           <div>
-            <div className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-gray-500 font-sans">Outsider</div>
+            <div className="text-xs font-semibold text-gray-500 font-sans">Outsider</div>
             <div className={cn("font-bold text-xs mt-0.5", validationSummary.isOutsiderValid ? "text-clocktower-outsider" : (isLightModeActive ? "text-amber-700" : "text-yellow-500"))}>
               {validationSummary.counts.outsider} / {validationSummary.expectedOutsiderLabel}
             </div>
           </div>
           <div>
-            <div className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-gray-500 font-sans">Minion</div>
+            <div className="text-xs font-semibold text-gray-500 font-sans">Minion</div>
             <div className={cn("font-bold text-xs mt-0.5", validationSummary.isMinionValid ? "text-clocktower-minion" : (isLightModeActive ? "text-amber-700" : "text-yellow-500"))}>
               {validationSummary.counts.minion} / {validationSummary.expected.minion}
             </div>
           </div>
           <div>
-            <div className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-gray-500 font-sans">Demon</div>
+            <div className="text-xs font-semibold text-gray-500 font-sans">Demon</div>
             <div className={cn("font-bold text-xs mt-0.5", validationSummary.isDemonValid ? "text-clocktower-demon" : (isLightModeActive ? "text-amber-700" : "text-yellow-500"))}>
               {validationSummary.counts.demon} / {validationSummary.expectedDemonLabel}
             </div>
           </div>
           {validationSummary.counts.traveler > 0 && (
             <div>
-              <div className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-gray-500 font-sans">Traveler</div>
+              <div className="text-xs font-semibold text-gray-500 font-sans">Traveler</div>
               <div className="font-bold text-xs mt-0.5 text-clocktower-traveler">
                 {validationSummary.counts.traveler} / 5
               </div>
@@ -110,7 +110,7 @@ export default function GrimoireBalanceVerification({
       {hasFailures && (
         <div className={cn("border-t pt-2 space-y-1", isLightModeActive ? "border-gray-200" : "border-gray-800")}>
           {validationSummary.failures.map((f, idx) => (
-            <div key={idx} className={cn("text-[10px] flex items-center gap-1 font-semibold", isLightModeActive ? "text-red-700" : "text-red-400")}>
+            <div key={idx} className={cn("text-xs flex items-center gap-1 font-semibold", isLightModeActive ? "text-red-700" : "text-red-400")}>
               <XCircle size={10} className="flex-shrink-0" /> {f}
             </div>
           ))}
@@ -120,7 +120,7 @@ export default function GrimoireBalanceVerification({
       {hasWarnings && (
         <div className={cn("border-t pt-2 space-y-1", isLightModeActive ? "border-gray-200" : "border-gray-800", hasFailures ? "border-t-0 pt-0" : "")}>
           {validationSummary.warnings.map((w, idx) => (
-            <div key={idx} className={cn("text-[10px] flex items-center gap-1 font-medium", isLightModeActive ? "text-amber-700" : "text-yellow-500")}>
+            <div key={idx} className={cn("text-xs flex items-center gap-1 font-medium", isLightModeActive ? "text-amber-700" : "text-yellow-500")}>
               <AlertTriangle size={10} className="flex-shrink-0" /> {w}
             </div>
           ))}

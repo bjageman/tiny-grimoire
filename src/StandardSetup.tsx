@@ -547,7 +547,7 @@ export default function StandardSetup({ theme, toggleTheme }: SetupProps) {
         isEvil: undefined,
       })));
       setIsLilMonstaGame(false);
-    }, 'Clear All Roles');
+    }, 'Clear all roles');
   };
 
 

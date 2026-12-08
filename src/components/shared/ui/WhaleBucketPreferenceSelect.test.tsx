@@ -53,7 +53,7 @@ describe('Whalebucket shared preference controls', () => {
   it('uses the same allowed pool for random choices, including Summoner in the Demon category', () => {
     const props = makeProps();
     render(<WhaleBucketPreferencePicker {...props} team="demon" excludedRoleIds={['imp']} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Select Random' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Select random' }));
     expect(props.onRandom).toHaveBeenCalledWith('summoner');
     expect(props.onSelect).not.toHaveBeenCalled();
     expect(props.onBack).toHaveBeenCalledOnce();
@@ -62,7 +62,7 @@ describe('Whalebucket shared preference controls', () => {
   it('keeps clearing and returning separate from closing the storyteller modal', () => {
     const props = makeProps();
     render(<WhaleBucketPreferencePicker {...props} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Clear Selection' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Clear selection' }));
     expect(props.onClear).toHaveBeenCalledOnce();
     expect(props.onBack).toHaveBeenCalledOnce();
     expect(props.onClose).not.toHaveBeenCalled();
@@ -73,7 +73,7 @@ describe('Whalebucket shared preference controls', () => {
   it('disables random selection when every character in the category is excluded', () => {
     const props = makeProps();
     render(<WhaleBucketPreferencePicker {...props} excludedRoleIds={['chef', 'empath']} />);
-    const random = screen.getByRole('button', { name: 'Select Random' });
+    const random = screen.getByRole('button', { name: 'Select random' });
     expect(random).toBeDisabled();
     fireEvent.click(random);
     expect(props.onRandom).not.toHaveBeenCalled();

@@ -45,7 +45,7 @@ export default function GameSetupMods({
       className="p-0 space-y-0 text-left"
     >
       <DisclosureHeader
-        label="Setup Modifiers"
+        label="Setup modifiers"
         isExpanded={isExpanded}
         onToggle={toggleExpanded}
         controlsId="game-setup-mods-body"
@@ -56,7 +56,7 @@ export default function GameSetupMods({
       >
         {!isExpanded && activeCount > 0 && (
           <span className={cn(
-            "text-[9px] border px-1.5 py-0.5 rounded font-medium",
+            "text-xs border px-1.5 py-0.5 rounded font-medium",
             isLightModeActive
               ? "bg-clocktower-blood/5 border-clocktower-blood/20 text-clocktower-blood"
               : "bg-clocktower-blood/10 border-clocktower-blood/30 text-clocktower-parchment/80"
@@ -74,12 +74,12 @@ export default function GameSetupMods({
           )}>
             <div>
               <div className={cn(
-                "text-[11px] font-bold",
+                "text-sm font-bold",
                 isLightModeActive ? "text-gray-800" : "text-gray-200"
               )}>
                 Sentinel
               </div>
-              <div className="text-[9px] text-gray-500 leading-tight">
+              <div className="text-xs text-gray-500 leading-tight">
                 1 extra or 1 fewer Outsider
               </div>
             </div>
@@ -96,7 +96,7 @@ export default function GameSetupMods({
                     onClick={() => setSentinelOutsiderDelta(opt.value)}
                     aria-pressed={active}
                     className={cn(
-                      "px-2.5 py-1 text-[11px] font-mono font-bold transition-colors",
+                      "px-2.5 py-1 text-sm font-mono font-bold transition-colors",
                       active
                         ? "bg-clocktower-traveler text-white"
                         : isLightModeActive
@@ -116,12 +116,12 @@ export default function GameSetupMods({
           )}>
             <div>
               <div className={cn(
-                "text-[11px] font-bold",
+                "text-sm font-bold",
                 isLightModeActive ? "text-gray-800" : "text-gray-200"
               )}>
                 Pope
               </div>
-              <div className="text-[9px] text-gray-500 leading-tight">
+              <div className="text-xs text-gray-500 leading-tight">
                 Allow duplicate Townsfolk and Outsiders
               </div>
             </div>
@@ -138,8 +138,8 @@ export default function GameSetupMods({
             isLightModeActive ? "border-gray-200" : "border-gray-800"
           )}>
             <div>
-              <div className={cn("text-[11px] font-bold", isLightModeActive ? "text-gray-800" : "text-gray-200")}>Tor</div>
-              <div className="text-[9px] text-gray-500 leading-tight">Synced players will not be shown their character</div>
+              <div className={cn("text-sm font-bold", isLightModeActive ? "text-gray-800" : "text-gray-200")}>Tor</div>
+              <div className="text-xs text-gray-500 leading-tight">Synced players will not be shown their character</div>
             </div>
             <ToggleSwitch
               id="tor-mode-checkbox"

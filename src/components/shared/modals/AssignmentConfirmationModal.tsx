@@ -51,9 +51,9 @@ export default function AssignmentConfirmationModal({ remotePlayerCount, isLight
           <button
             id={confirmButtonId}
             onClick={onConfirm}
-            className="px-4 py-2 rounded-md text-sm font-display font-bold tracking-wider uppercase bg-clocktower-blood text-white hover:bg-red-800 transition-colors"
+            className="px-4 py-2 rounded-md text-sm font-semibold bg-clocktower-blood text-white hover:bg-red-800 transition-colors"
           >
-            Open Grimoire
+            Open grimoire
           </button>
         </div>
       </div>

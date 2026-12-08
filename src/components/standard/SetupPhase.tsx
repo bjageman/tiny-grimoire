@@ -194,13 +194,13 @@ export default function StandardSetupPhase({
             type="button"
             onClick={() => setIsSelectCharactersModalOpen(true)}
             className={cn(
-              "w-full py-2.5 rounded text-xs font-bold transition-all flex items-center justify-center gap-1.5 shadow-md",
+              "w-full py-2.5 rounded text-sm font-semibold transition-all flex items-center justify-center gap-1.5 shadow-md",
               isLightModeActive
                 ? "bg-gray-200 hover:bg-gray-300 text-gray-800"
                 : "bg-gray-700 hover:bg-gray-600 text-white"
             )}
           >
-            <Package size={14} /> Setup Bag
+            <Package size={14} /> Setup bag
           </button>
 
             <div className="border-t border-gray-800/60 my-1" />
@@ -216,11 +216,11 @@ export default function StandardSetupPhase({
                   randomlyAssignRoles();
                 }
               }}
-              className="w-full bg-clocktower-blood hover:bg-red-800 text-white py-2.5 rounded text-xs font-bold transition-all flex items-center justify-center gap-1.5 shadow-md disabled:opacity-40 disabled:cursor-not-allowed"
+              className="w-full bg-clocktower-blood hover:bg-red-800 text-white py-2.5 rounded text-sm font-semibold transition-all flex items-center justify-center gap-1.5 shadow-md disabled:opacity-40 disabled:cursor-not-allowed"
               disabled={players.length < 5}
               title="Randomly assign roles to all players based on the active script, keeping to standard distribution rules"
             >
-              <Dices size={14} /> Randomly Assign
+              <Dices size={14} /> Randomly assign
             </button>
           </div>
         </section>
@@ -229,15 +229,15 @@ export default function StandardSetupPhase({
       {/* Section B: Players & Roles list */}
       <div className="md:col-start-1 md:row-start-1 md:row-span-2 space-y-6 w-full">
         <section>
-          <div className="flex justify-between items-center mb-4">
+          <div className="flex flex-wrap justify-between items-center gap-3 mb-4">
             <h2 className="font-display text-lg font-bold tracking-wider uppercase text-gray-300">Setup ({players.length} Players)</h2>
             <div className="flex gap-2">
               {players.length > 0 && (
                 <button
                   onClick={clearAllRoles}
-                  className="text-[10px] bg-gray-800 text-gray-400 border border-gray-700 px-2 py-1 rounded hover:bg-gray-700 transition-all"
+                  className="text-sm bg-gray-800 text-gray-400 border border-gray-700 px-2 py-1 rounded hover:bg-gray-700 transition-all"
                 >
-                  Clear All
+                  Clear all
                 </button>
               )}
               <button
@@ -245,7 +245,7 @@ export default function StandardSetupPhase({
                 onClick={resetGame}
                 disabled={isSecondary}
                 className={cn(
-                  "text-[10px] bg-clocktower-blood/10 text-red-400 border border-clocktower-blood/30 px-2 py-1 rounded hover:bg-clocktower-blood/25 transition-all",
+                  "text-sm bg-clocktower-blood/10 text-red-400 border border-clocktower-blood/30 px-2 py-1 rounded hover:bg-clocktower-blood/25 transition-all",
                   isSecondary && "opacity-40 cursor-not-allowed"
                 )}
                 title={isSecondary ? "Resetting the game is disabled on secondary devices." : "Reset game"}
@@ -289,7 +289,7 @@ export default function StandardSetupPhase({
         </section>
       </div>
 
-      {/* Section C: Distribution & Validation & Open Grimoire */}
+      {/* Section C: Distribution & Validation & Open grimoire */}
       <div className="md:col-start-2 md:row-start-2 space-y-6 w-full">
         {/* Validation Summary */}
         {validationSummary && players.length >= 5 && (
@@ -313,9 +313,9 @@ export default function StandardSetupPhase({
           id="open-grimoire-button"
           disabled={!allAssigned || (!!validationSummary?.failures?.length && !overrideFailures)}
           onClick={handleOpenGrimoire}
-          className="w-full bg-clocktower-blood hover:bg-red-800 text-white py-3 rounded-lg font-display font-bold tracking-widest uppercase transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-lg shadow-black/40 flex items-center justify-center gap-2"
+          className="w-full bg-clocktower-blood hover:bg-red-800 text-white py-3 rounded-lg text-sm font-semibold transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-lg shadow-black/40 flex items-center justify-center gap-2"
         >
-          Open Grimoire
+          Open grimoire
         </button>
         {validationSummary && validationSummary.failures && validationSummary.failures.length > 0 && (
           <label className={cn(

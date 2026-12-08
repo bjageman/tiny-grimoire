@@ -26,7 +26,7 @@ export default function PresetScriptModal({ onSelect, onCancel, isLightModeActiv
         )}
         onClick={e => e.stopPropagation()}
       >
-        <h3 className="font-bold text-base text-center">Select a Preset Script</h3>
+        <h3 className="font-bold text-base text-center">Select a preset script</h3>
 
         <div className="flex flex-col gap-2">
           {PRESET_SCRIPTS.map(preset => (

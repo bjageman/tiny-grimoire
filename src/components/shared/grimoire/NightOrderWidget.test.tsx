@@ -46,7 +46,7 @@ describe('NightOrderWidget', () => {
 
     expect(toggle).toHaveAttribute('aria-expanded', 'false');
     expect(screen.queryByText('Lunatic', { selector: '.font-serif' })).toBeNull();
-    expect(screen.getByRole('button', { name: 'First Night' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'First night' })).toBeInTheDocument();
     expect(screen.getByTitle('Reset checklist')).toBeInTheDocument();
     unmount();
 

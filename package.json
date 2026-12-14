@@ -17,14 +17,14 @@
     "simulate": "node scripts/simulate-players.js"
   },
   "dependencies": {
-    "@lucide/lab": "^0.17.0",
+    "@lucide/lab": "^0.22.0",
     "clsx": "^2.1.1",
     "html-to-image": "^1.11.13",
-    "lucide-react": "^1.76.0",
+    "lucide-react": "^1.89.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-qr-code": "^2.2.0",
-    "tailwind-merge": "^3.7.1"
+    "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
